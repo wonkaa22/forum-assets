@@ -38,10 +38,11 @@
 .sf-grid i{flex:1;min-width:0;max-height:70px;overflow-y:auto;font:600 13px/1.4 Quicksand,sans-serif;font-style:normal;padding:3px 4px 0 0;scrollbar-width:thin;scrollbar-color:var(--g) transparent}
 .sf-grid i::-webkit-scrollbar{width:5px}
 .sf-grid i::-webkit-scrollbar-thumb{background:var(--g);border-radius:10px}
-/* Version empilée (apparence) : titre fixe en haut, texte défilant dessous ; chaque ligne prend la hauteur du plus grand bloc */
+/* Version empilée (identité, apparence, de l'autre côté) : titre fixe en haut, texte défilant dessous ; chaque ligne prend la hauteur du plus grand bloc */
 .sf-box span{flex-direction:column;align-items:stretch;gap:6px}
 .sf-box b,.sf-box strong{align-self:flex-start}
 .sf-box i{flex:1;max-height:120px;min-height:40px}
+.sf-irl .sf-box i{max-height:90px}
 .sf-texte{font:14px/1.75 Roboto,sans-serif;margin-top:12px;text-align:left}
 
 /* Langues */
@@ -59,15 +60,12 @@
 /* Citation */
 .sf-cita{border:1px solid var(--bd);background:var(--b2);border-radius:10px;padding:14px 18px;text-align:center;font:700 italic 15px Quicksand,sans-serif;margin-top:16px}
 
-/* Un mot pour finir */
-.sf-mot{font:14px/1.7 Roboto,sans-serif;margin-top:12px;text-align:left}
-.sf-mot b,.sf-mot strong{display:block;font:700 11px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--g);margin-bottom:3px}
-.sfiche .sf-mot br{display:inline}
-
 /* De l'autre côté */
 .sf-irl{display:flex;flex-wrap:wrap;gap:16px;background:var(--b2);border:1px solid var(--bd);border-bottom:10px solid var(--g);border-radius:15px;padding:16px;margin-top:30px}
-.sf-irl img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--bd);box-shadow:4px 4px var(--g);flex:none}
+.sf-irl img{width:96px;height:96px;display:block;object-fit:cover;border-radius:10px;border:1px solid var(--bd);box-shadow:4px 4px var(--g);flex:none}
 .sf-irl>div{flex:1;min-width:200px}
+.sf-irl .sf-icons{flex:none;min-width:0;display:flex;flex-direction:column;gap:14px}
+.sf-irl .sf-grid ~ .sf-grid{margin-top:10px}
 .sf-irl h3{margin:0 0 10px!important;font-size:13px}
 .sf-irl h3:after{display:none}
 @media(max-width:640px){.sf-head:after{display:none}.sf-body{padding:14px}}
