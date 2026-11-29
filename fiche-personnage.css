@@ -59,6 +59,11 @@
 /* Citation */
 .sf-cita{border:1px solid var(--bd);background:var(--b2);border-radius:10px;padding:14px 18px;text-align:center;font:700 italic 15px Quicksand,sans-serif;margin-top:16px}
 
+/* Un mot pour finir */
+.sf-mot{font:14px/1.7 Roboto,sans-serif;margin-top:12px;text-align:left}
+.sf-mot b,.sf-mot strong{display:block;font:700 11px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--g);margin-bottom:3px}
+.sfiche .sf-mot br{display:inline}
+
 /* De l'autre côté */
 .sf-irl{display:flex;flex-wrap:wrap;gap:16px;background:var(--b2);border:1px solid var(--bd);border-bottom:10px solid var(--g);border-radius:15px;padding:16px;margin-top:30px}
 .sf-irl img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--bd);box-shadow:4px 4px var(--g);flex:none}
