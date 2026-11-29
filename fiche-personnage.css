@@ -1,8 +1,12 @@
-/* ===== FICHES DE PERSONNAGE =====
+/* ===== FICHES DE PERSONNAGE · SELENUJO =====
    Ce fichier est hébergé en externe et chargé par le CSS du forum (@import).
    Les couleurs suivent le thème du forum (clair / sombre). */
 .sfiche{--g:var(--prisld-color-3,#5C8FCB);--b1:var(--prisld-1,#fcfcfc);--b2:var(--prisld-2,#f7f7f7);--bd:var(--prisld-c-border-1,#e3e3e3);max-width:880px;margin:0 auto;background:var(--b1);color:var(--prisld-txt-1,#3a3a3a);border:1px solid var(--bd);border-radius:20px;overflow:hidden;font:400 14px/1.6 Roboto,sans-serif;text-align:left}
 .sfiche *{box-sizing:border-box}
+.sfiche{width:100%;min-width:0}
+/* Le forum transforme chaque retour à la ligne du code en <br> : on les masque, sauf dans les vrais textes */
+.sfiche br{display:none}
+.sfiche .sf-texte br,.sfiche .sf-cita br{display:inline}
 .sfiche.venintoj{--g:#E8836B}
 .sfiche.kolonoj{--g:#C8648F}
 .sfiche.naskitoj{--g:#D99A2B}
@@ -21,16 +25,25 @@
 
 /* Images (carrées, ombre décalée) */
 .sf-imgs{display:flex;flex-wrap:wrap;gap:22px;margin-bottom:6px}
-.sf-imgs img{width:200px;max-width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;border-radius:15px;border:1px solid var(--bd);box-shadow:6px 6px var(--g)}
+.sf-imgs img{width:calc(50% - 11px);max-width:200px;aspect-ratio:1/1;height:auto;object-fit:cover;border-radius:15px;border:1px solid var(--bd);box-shadow:6px 6px var(--g)}
 
 /* Titres de section */
 .sfiche h3{display:flex;align-items:center;gap:10px;margin:28px 0 14px!important;padding:0!important;font:700 19px Poppins,sans-serif;text-transform:uppercase;color:var(--g)}
 .sfiche h3:after{content:"";flex:1;height:3px;border-radius:10px;background:var(--bd)}
 
-/* Lignes « Étiquette : valeur » */
-.sf-bloc{font:500 14px/2.2 Roboto,sans-serif}
-.sf-bloc b{display:inline-block;background:var(--g);color:#161616;font:600 10px/1 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;padding:5px 8px;border-radius:5px;margin-right:6px}
-.sf-texte{font:14px/1.75 Roboto,sans-serif;margin-top:12px}
+/* Cases « Étiquette  valeur » */
+.sf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.sf-grid span{display:flex;align-items:center;gap:8px;min-width:0;background:var(--b2);border:1px solid var(--bd);border-radius:10px;padding:6px;min-height:44px;font:600 13px/1.3 Quicksand,sans-serif}
+.sf-grid b,.sf-grid strong{flex:none;background:var(--g);color:#161616;font:600 10px/1.2 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;padding:5px 8px;border-radius:5px}
+.sf-texte{font:14px/1.75 Roboto,sans-serif;margin-top:12px;text-align:left}
+
+/* Langues */
+.sf-pills{display:flex;flex-wrap:wrap;gap:8px}
+.sf-pills span{border:1px solid var(--bd);background:var(--b2);border-radius:5px;padding:5px 11px;font:600 12px Quicksand,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+
+/* Chronologie */
+.sf-chrono div{display:flex;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--bd);text-align:left}
+.sf-chrono b,.sf-chrono strong{flex:none;min-width:60px;font:800 italic 20px Quicksand,sans-serif;color:var(--g)}
 
 /* Traits de caractère */
 .sf-traits{display:flex;flex-wrap:wrap;gap:8px}
@@ -42,7 +55,7 @@
 /* De l'autre côté */
 .sf-irl{display:flex;flex-wrap:wrap;gap:16px;background:var(--b2);border:1px solid var(--bd);border-bottom:10px solid var(--g);border-radius:15px;padding:16px;margin-top:30px}
 .sf-irl img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--bd);box-shadow:4px 4px var(--g);flex:none}
-.sf-irl>div{flex:1;min-width:220px}
+.sf-irl>div{flex:1;min-width:200px}
 .sf-irl h3{margin:0 0 10px!important;font-size:13px}
 .sf-irl h3:after{display:none}
 @media(max-width:640px){.sf-head:after{display:none}.sf-body{padding:14px}}
