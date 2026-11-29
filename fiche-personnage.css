@@ -8,7 +8,7 @@
 .sfiche br{display:none}
 .sfiche .sf-texte br,.sfiche .sf-cita br,.sfiche .sf-cap br{display:inline}
 .sfiche.venintoj{--g:#E8836B}
-.sfiche.kolonoj{--g:#C8648F}
+.sfiche.ankritoj{--g:#C8648F}
 .sfiche.naskitoj{--g:#D99A2B}
 .sfiche.viranoj{--g:#3FA796}
 
@@ -16,7 +16,7 @@
 .sf-head{height:80px;display:flex;align-items:center;gap:15px;padding:0 15px;position:relative;overflow:hidden;background:var(--prisld-deg-2,linear-gradient(90deg,#F3C4B6,#82bcff));border-bottom:1px solid var(--bd)}
 .sf-head:after{position:absolute;right:15px;font:700 italic 88px Poppins,sans-serif;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px var(--g);opacity:.5;white-space:nowrap;pointer-events:none}
 .venintoj .sf-head:after{content:"VENINTOJ"}
-.kolonoj .sf-head:after{content:"KOLONOJ"}
+.ankritoj .sf-head:after{content:"ANKRITOJ"}
 .naskitoj .sf-head:after{content:"NASKITOJ"}
 .viranoj .sf-head:after{content:"VIRANOJ"}
 .sf-head h2{margin:0!important;padding:0 15px!important;height:50px;display:flex;align-items:center;background:var(--prisld-transparent-1,#fcfcfcb5);border:1px solid var(--bd);border-radius:5px;font:600 18px Poppins,sans-serif;text-transform:uppercase;position:relative;z-index:2}
