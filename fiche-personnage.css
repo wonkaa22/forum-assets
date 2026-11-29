@@ -6,7 +6,7 @@
 .sfiche{width:100%;min-width:0}
 /* Le forum transforme chaque retour à la ligne du code en <br> : on les masque, sauf dans les vrais textes */
 .sfiche br{display:none}
-.sfiche .sf-texte br,.sfiche .sf-cita br{display:inline}
+.sfiche .sf-texte br,.sfiche .sf-cita br,.sfiche .sf-cap br{display:inline}
 .sfiche.venintoj{--g:#E8836B}
 .sfiche.kolonoj{--g:#C8648F}
 .sfiche.naskitoj{--g:#D99A2B}
@@ -23,9 +23,19 @@
 .sf-head span{margin-left:auto;position:relative;z-index:2;background:var(--g);color:#161616;font:700 12px Poppins,sans-serif;text-transform:uppercase;letter-spacing:1px;padding:9px 15px;border-radius:5px}
 .sf-body{padding:20px}
 
-/* Images (carrées, ombre décalée) */
+/* Images : carrées, ombre décalée. Cadre texte au survol (dans l'image) + cadre source (sous l'image) */
 .sf-imgs{display:flex;flex-wrap:wrap;gap:22px;margin-bottom:6px}
-.sf-imgs img{width:calc((100% - 44px)/3);max-width:260px;aspect-ratio:1/1;height:auto;object-fit:cover;border-radius:15px;border:1px solid var(--bd);box-shadow:6px 6px var(--g)}
+.sf-fig{position:relative;width:calc((100% - 44px)/3);max-width:260px;aspect-ratio:1/1;outline:0}
+.sf-pic{position:absolute;inset:0;border-radius:15px;border:1px solid var(--bd);box-shadow:6px 6px var(--g);overflow:hidden}
+.sf-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.sf-cap{position:absolute;left:0;right:0;top:0;max-height:100%;overflow-y:auto;transform:translateY(-101%);transition:transform .35s ease;background:color-mix(in srgb,var(--b1) 55%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:3px solid var(--g);padding:10px 12px;font:600 12px/1.45 Quicksand,sans-serif;scrollbar-width:thin;scrollbar-color:var(--g) transparent}
+.sf-cap::-webkit-scrollbar{width:5px}
+.sf-cap::-webkit-scrollbar-thumb{background:var(--g);border-radius:10px}
+.sf-cap b,.sf-cap strong,.sf-src b,.sf-src strong{display:inline-block;flex:none;background:var(--g);color:#161616;font:600 9px/1.2 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;padding:4px 7px;border-radius:5px}
+.sf-cap b,.sf-cap strong{display:block;width:fit-content;margin-bottom:5px}
+.sf-fig:hover .sf-cap,.sf-fig:focus .sf-cap{transform:translateY(0)}
+.sf-src{position:absolute;left:0;top:calc(100% + 16px);z-index:5;width:max-content;max-width:100%;opacity:0;transform:translateY(-6px);pointer-events:none;transition:.25s;background:var(--b2);border:1px solid var(--bd);border-radius:10px;padding:7px 10px;font:600 12px/1.4 Quicksand,sans-serif;display:flex;gap:8px;align-items:center}
+.sf-fig:hover .sf-src,.sf-fig:focus .sf-src{opacity:1;transform:none}
 
 /* Titres de section */
 .sfiche h3{display:flex;align-items:center;gap:10px;margin:28px 0 14px!important;padding:0!important;font:700 19px Poppins,sans-serif;text-transform:uppercase;color:var(--g)}
