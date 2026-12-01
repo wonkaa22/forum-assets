@@ -252,6 +252,23 @@ div.al-dc>b a[href]{background:var(--al-g,var(--prisld-color-3,#5C8FCB))!importa
 .al-dc>small{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:700 10px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;border:1px dashed var(--al-g,var(--prisld-color-3,#5C8FCB));border-radius:5px;padding:4px 8px;color:var(--al-g,var(--prisld-color-3,#5C8FCB))}
 .al-recensement>.al-dc{margin:0}
 
+/* =====================================================================
+   PREUVES (demande de double compte, ou tout formulaire « étiquette + valeur »)
+   <div class="al-preuves"> > une carte al-preuve par compte
+   ===================================================================== */
+.al-preuves{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start;gap:12px;margin:14px 0;text-align:left}
+.al-preuves>br,.al-preuve>br{display:none}
+.al-preuve{display:flex;flex-direction:column;gap:8px;background:var(--prisld-2,#f7f7f7);border:1px solid var(--prisld-c-border-1,#e3e3e3);border-top:5px solid var(--al-g,var(--prisld-color-3,#5C8FCB));border-radius:15px;padding:12px 14px}
+.al-preuve>b{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-bottom:9px;border-bottom:1px dashed var(--prisld-c-border-1,#e3e3e3);font:700 13px/1.3 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.3px}
+div.al-preuve>b a[href]{display:inline-block!important;margin:0!important;background:var(--al-g,var(--prisld-color-3,#5C8FCB))!important;color:var(--al-gt,var(--prisld-txt-3,#fdfdfd))!important;border:0!important;border-radius:5px!important;padding:5px 10px!important;font:700 12px/1.2 Poppins,sans-serif!important;text-transform:uppercase;letter-spacing:.4px;text-decoration:none!important;text-shadow:none!important;box-shadow:3px 3px color-mix(in srgb,var(--al-g,var(--prisld-color-3,#5C8FCB)) 45%,#000)}
+div.al-preuve>b a[href] *{font:inherit!important;color:inherit!important}
+.al-preuve>span{display:flex;align-items:flex-start;gap:8px;font:600 13px/1.45 Quicksand,sans-serif;min-width:0;overflow-wrap:break-word}
+.al-preuve>span>i{flex:none;font:600 10px/1.2 Poppins,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.5px;background:var(--prisld-1,#fcfcfc);border:1px solid var(--prisld-c-border-1,#e3e3e3);border-left:3px solid var(--al-g,var(--prisld-color-3,#5C8FCB));border-radius:5px;padding:4px 7px;margin-top:1px}
+.al-preuve>span a{color:inherit!important;text-decoration:underline dotted!important;text-underline-offset:3px}
+/* Carte « nouveau compte » : pointillés, pour la distinguer des comptes existants */
+.al-preuve.al-nouveau{border-style:dashed;border-top-style:solid;background:transparent}
+.al-preuve.al-nouveau>b:before{content:"✦";font:400 15px/1 sans-serif;color:var(--prisld-color-2,#f1c169)}
+
 /* ---------- Téléphone ---------- */
 @media(max-width:640px){
 .al-entete>em,.al-banniere>i{display:none}
