@@ -162,6 +162,53 @@ a.al-bouton.al-secondaire{background:var(--prisld-2,#f7f7f7);color:var(--prisld-
 .al-basdepage>b{background:var(--al-g,var(--prisld-color-3,#5C8FCB));color:var(--al-gt,var(--prisld-txt-3,#fdfdfd));font:700 11px Poppins,sans-serif;padding:5px 10px;border-radius:5px}
 .al-basdepage>span:last-child{margin-left:auto;opacity:.65}
 
+/* =====================================================================
+   RECENSEMENT DES AVATARS
+   Liste : <div class="al-avatars"> + des cartes al-avatar
+   (boutons de tri, recherche et lettres ajoutés par le script)
+   ===================================================================== */
+.al-avatars{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;text-align:left}
+.al-avatars>br,.al-avatar>br,.al-recensement>br{display:none}
+.al-tri{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}
+.al-tri>span{font:700 11px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;opacity:.7;margin-right:2px}
+.al-tri button{cursor:pointer;background:var(--prisld-2,#f7f7f7);color:var(--prisld-txt-1,#3a3a3a);border:1px solid var(--prisld-c-border-1,#e3e3e3);border-radius:5px;padding:6px 12px;font:600 11px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;transition:.2s}
+.al-tri button.al-actif{background:var(--al-g,var(--prisld-color-3,#5C8FCB));color:var(--al-gt,var(--prisld-txt-3,#fdfdfd));box-shadow:3px 3px color-mix(in srgb,var(--al-g,var(--prisld-color-3,#5C8FCB)) 45%,#000)}
+.al-tri input[type=text]{margin:0 0 0 auto!important;width:200px!important;height:auto!important;background:var(--prisld-1,#fcfcfc)!important;color:var(--prisld-txt-1,#3a3a3a)!important;border:1px solid var(--prisld-c-border-1,#e3e3e3)!important;border-radius:8px;padding:7px 10px!important;font:600 12px Quicksand,sans-serif!important;outline:0}
+.al-lettre{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:8px;font:800 italic 24px/1 Quicksand,sans-serif;color:var(--al-g,var(--prisld-color-3,#5C8FCB))}
+.al-lettre:after{content:"";flex:1;height:3px;border-radius:10px;background:var(--prisld-c-border-1,#e3e3e3)}
+/* Une carte d'avatar */
+.al-avatar{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr;column-gap:14px;row-gap:3px;align-items:start;min-height:96px;background:var(--prisld-2,#f7f7f7);border:1px solid var(--prisld-c-border-1,#e3e3e3);border-radius:15px;padding:12px 14px;text-align:left}
+.al-avatar>img{grid-column:2;grid-row:1/4;align-self:center;width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--prisld-1,#fcfcfc);outline:1px solid var(--prisld-c-border-1,#e3e3e3);box-shadow:4px 4px var(--al-g,var(--prisld-color-3,#5C8FCB))}
+.al-avatar>b{grid-column:1;font:600 14px/1.25 Poppins,sans-serif;text-transform:uppercase}
+.al-avatar>b a{color:inherit!important;text-decoration:underline dotted!important}
+.al-avatar>span{grid-column:1;font:600 13px/1.3 Quicksand,sans-serif;opacity:.8}
+.al-avatar>i{grid-column:1;align-self:end;justify-self:start;margin-top:6px;font:700 11px/1.2 Poppins,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.4px;background:var(--al-g,var(--prisld-color-3,#5C8FCB));color:var(--al-gt,var(--prisld-txt-3,#fdfdfd));padding:5px 9px;border-radius:5px}
+.al-avatar>i a{color:inherit!important;text-decoration:none!important}
+.al-avatar.al-reserve{border-style:dashed}
+.al-avatar.al-reserve>img{filter:grayscale(.7);opacity:.7}
+.al-avatar.al-reserve>i{background:transparent;color:inherit;border:1px dashed var(--al-g,var(--prisld-color-3,#5C8FCB))}
+.al-avatar.al-reserve>i:before{content:"Réservé · ";color:var(--al-g,var(--prisld-color-3,#5C8FCB))}
+.al-avatar.al-oc>span:before{content:"OC";display:inline-block;margin-right:6px;background:var(--prisld-color-2,#f1c169);color:#161616;font:700 9px/1.2 Poppins,sans-serif;letter-spacing:.5px;padding:3px 6px;border-radius:4px;vertical-align:1px}
+.al-avatar.al-cache{display:none}
+/* Code de recensement posté par un joueur (bouton « Copier le code » ajouté par le script) */
+.al-recensement{position:relative;max-width:460px;margin:22px 0 14px;padding:22px 14px 14px;border:1px dashed var(--prisld-c-border-1,#e3e3e3);border-radius:15px;text-align:left}
+.al-recensement:before{content:"Recensement";position:absolute;top:-11px;left:14px;background:var(--al-g,var(--prisld-color-3,#5C8FCB));color:var(--al-gt,var(--prisld-txt-3,#fdfdfd));font:700 10px/1.2 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;padding:5px 9px;border-radius:5px}
+.al-recensement .al-copier{top:-12px;right:14px}
+
+/* ---------- Fiche terminée ---------- */
+.al-termine{position:relative;display:flex;align-items:center;gap:16px;max-width:620px;margin:14px auto;background:var(--prisld-2,#f7f7f7);border:1px solid var(--prisld-c-border-1,#e3e3e3);border-bottom:8px solid var(--al-g,var(--prisld-color-3,#5C8FCB));border-radius:15px;padding:16px 20px;overflow:hidden;text-align:left}
+.al-termine>br,.al-termine>div>br{display:none}
+.al-termine:before{content:"✓";flex:none;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--al-g,var(--prisld-color-3,#5C8FCB));color:var(--al-gt,var(--prisld-txt-3,#fdfdfd));font:700 26px/1 sans-serif;box-shadow:4px 4px color-mix(in srgb,var(--al-g,var(--prisld-color-3,#5C8FCB)) 45%,#000)}
+.al-termine:after{content:"✦";position:absolute;right:16px;top:50%;transform:translateY(-50%);font:400 90px/1 sans-serif;color:var(--al-g,var(--prisld-color-3,#5C8FCB));opacity:.15;pointer-events:none}
+.al-termine>div{position:relative;z-index:1;flex:1;min-width:0}
+.al-termine b{display:block;font:700 18px/1.2 Poppins,sans-serif;text-transform:uppercase;color:var(--al-g,var(--prisld-color-3,#5C8FCB))}
+.al-termine a{display:inline-flex;align-items:center;gap:6px;margin-top:8px;text-decoration:none!important;background:var(--prisld-1,#fcfcfc);color:var(--prisld-txt-1,#3a3a3a)!important;border:1px solid var(--prisld-c-border-1,#e3e3e3);border-radius:5px;padding:5px 10px;font:700 11px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;box-shadow:3px 3px var(--al-g,var(--prisld-color-3,#5C8FCB));transition:.2s}
+.al-termine a:before{content:"→";font-size:14px;line-height:1;color:var(--al-g,var(--prisld-color-3,#5C8FCB))}
+.al-termine a:hover{transform:translate(1px,1px);box-shadow:2px 2px var(--al-g,var(--prisld-color-3,#5C8FCB))}
+.al-termine span{display:block;margin-top:10px;font:600 13px/1.5 Quicksand,sans-serif}
+.al-termine span:empty{display:none}
+.al-termine span br{display:inline}
+
 /* ---------- Téléphone ---------- */
 @media(max-width:640px){
 .al-entete>em,.al-banniere>i{display:none}
@@ -171,4 +218,7 @@ a.al-bouton.al-secondaire{background:var(--prisld-2,#f7f7f7);color:var(--prisld-
 .al-corps{padding:16px}
 .al-etapes>div{padding-left:62px}
 .al-etapes>div>b:first-child{font-size:28px;left:12px}
+.al-avatars{grid-template-columns:1fr}
+.al-tri input[type=text]{margin-left:0!important;width:100%!important}
+.al-termine:after{display:none}
 }
