@@ -1,4 +1,4 @@
-/* ===== FICHES DE PERSONNAGE · SELENUJO =====
+/* ===== FICHES DE PERSONNAGE =====
    Ce fichier est hébergé en externe et chargé par le CSS du forum (@import).
    Les couleurs suivent le thème du forum (clair / sombre). */
 .sfiche{--g:var(--prisld-color-3,#5C8FCB);--b1:var(--prisld-1,#fcfcfc);--b2:var(--prisld-2,#f7f7f7);--bd:var(--prisld-c-border-1,#e3e3e3);max-width:880px;margin:0 auto;background:var(--b1);color:var(--prisld-txt-1,#3a3a3a);border:1px solid var(--bd);border-radius:20px;overflow:hidden;font:400 14px/1.6 Roboto,sans-serif;text-align:left}
