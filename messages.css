@@ -111,6 +111,18 @@ ul.al-liste{list-style:none!important;margin:10px 0!important;padding:0!importan
 .al-copier:hover{transform:translate(1px,1px);box-shadow:2px 2px var(--al-g,var(--prisld-color-3,#5C8FCB))}
 .al-copier.al-ok{background:var(--al-g,var(--prisld-color-3,#5C8FCB));color:var(--al-gt,var(--prisld-txt-3,#fdfdfd))}
 
+/* ---------- Plusieurs codes + liste de choix (la liste est ajoutée par le script) ----------
+   Sans le script, tous les codes restent affichés les uns sous les autres. */
+.al-codes{margin:14px 0;background:var(--prisld-2,#f7f7f7);border:1px solid var(--prisld-c-border-1,#e3e3e3);border-radius:15px;padding:14px 16px 16px;text-align:left}
+.al-codes>br{display:none}
+.al-codes>span:first-of-type{display:flex;align-items:center;gap:8px;margin-bottom:10px;font:700 15px/1.2 Poppins,sans-serif;text-transform:uppercase;color:var(--al-g,var(--prisld-color-3,#5C8FCB))}
+.al-codes>span:first-of-type:before{content:"✦";font:400 18px/1 sans-serif;color:var(--prisld-color-2,#f1c169)}
+.al-codes select.al-choix{display:block;width:100%!important;max-width:380px;cursor:pointer;background:var(--prisld-1,#fcfcfc)!important;color:var(--prisld-txt-1,#3a3a3a)!important;border:1px solid var(--prisld-c-border-1,#e3e3e3)!important;border-left:4px solid var(--al-g,var(--prisld-color-3,#5C8FCB))!important;border-radius:8px;padding:8px 10px!important;margin:0!important;height:auto!important;font:600 13px Quicksand,sans-serif!important;outline:0}
+.al-codes .al-code{margin:12px 0 0;background:var(--prisld-1,#fcfcfc)}
+.al-codes .al-code textarea{background:var(--prisld-2,#f7f7f7)!important}
+.al-codes.al-pret .al-code{display:none}
+.al-codes.al-pret .al-code.al-actif{display:block}
+
 /* ---------- Questions dépliables ---------- */
 .al-question{margin:10px 0;background:var(--prisld-2,#f7f7f7);border:1px solid var(--prisld-c-border-1,#e3e3e3);border-radius:10px;overflow:hidden;text-align:left}
 .al-question summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 14px;font:700 13px Quicksand,sans-serif;text-transform:uppercase;letter-spacing:.3px}
