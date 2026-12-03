@@ -92,7 +92,8 @@ html.bq-staff .post:has(.bq-boutique) .prisld-posting-b{display:flex!important;m
 .bq-boutique .bq-ajouter.bq-ok{background:#56B37F;color:#161616}
 
 /* ---------- Panier (colonne de droite, reste visible sous la barre du forum) ---------- */
-.bq-panier{grid-area:panier;position:sticky;top:115px;background:var(--b2);border:1px solid var(--bd);border-radius:15px;overflow:hidden}
+.bq-cote{grid-area:panier;align-self:stretch;min-width:0}
+.bq-panier{position:sticky;top:115px;background:var(--b2);border:1px solid var(--bd);border-radius:15px;overflow:hidden}
 .bq-ptete{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px dashed var(--bd)}
 .bq-ptete>i{width:28px;height:28px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:5px;background:var(--b1);border:1px solid var(--bd);color:var(--ac);font-size:15px}
 .bq-ptete>b{font:700 15px Poppins,sans-serif;text-transform:uppercase}
