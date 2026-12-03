@@ -121,7 +121,7 @@ html.bq-staff .post:has(.bq-boutique) .prisld-posting-b{display:flex!important;m
 .bq-boutique .bq-generer:hover{transform:translate(2px,2px);box-shadow:2px 2px var(--om)}
 .bq-boutique .bq-vider{justify-self:center;background:none;border:0;padding:0;color:var(--tx);font:700 10px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;opacity:.6;text-decoration:underline dotted!important;text-underline-offset:3px}
 .bq-boutique .bq-vider:hover{opacity:1}
-.bq-panier.bq-vide .bq-generer,.bq-panier.bq-vide .bq-vider{opacity:.4;pointer-events:none;box-shadow:none}
+.bq-panier.bq-panier-vide .bq-generer,.bq-panier.bq-panier-vide .bq-vider{opacity:.4;pointer-events:none;box-shadow:none}
 
 /* ---------- Bon de commande à copier ---------- */
 .bq-bon{grid-area:bon;display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;background:var(--b2);border:1px dashed var(--ac);border-radius:15px;padding:16px 18px 18px}
