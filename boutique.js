@@ -185,7 +185,7 @@
     }
 
     /* 4. Panier */
-    var boite = el('div', 'bq-panier bq-vide'), ptete = el('div', 'bq-ptete'), nbArt = el('span');
+    var boite = el('div', 'bq-panier bq-panier-vide'), ptete = el('div', 'bq-ptete'), nbArt = el('span');
     ptete.appendChild(icone('ph-fill ph-basket')); ptete.appendChild(el('b', '', 'Mon panier')); ptete.appendChild(nbArt);
     var lignes = el('div', 'bq-lignes'), pied = el('div', 'bq-ppied'), note = el('textarea', 'bq-note');
     note.placeholder = 'Une précision pour le staff ? (facultatif)';
@@ -224,7 +224,7 @@
       });
       somme.textContent = nombre(t);
       nbArt.textContent = n + (n > 1 ? ' articles' : ' article');
-      boite.classList.toggle('bq-vide', !panier.length);
+      boite.classList.toggle('bq-panier-vide', !panier.length);
       bon.classList.remove('bq-on');
     }
     vider.onclick = function(){ panier.length = 0; afficher(); };
