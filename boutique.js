@@ -14,7 +14,6 @@
   ];
   var UTILISATIONS = [
     ['unique', 'Unique', 'ph-number-circle-one', 'Utilisation unique'],
-    ['limitee', 'Limitée', 'ph-hourglass-medium', 'Utilisation limitée'],
     ['illimitee', 'Illimitée', 'ph-infinity', 'Utilisation illimitée']
   ];
   /* [code, texte affiché, prix minimum, prix maximum] */
@@ -259,7 +258,9 @@
       bon.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     };
 
-    bq.appendChild(filtres); bq.appendChild(main); bq.appendChild(boite); bq.appendChild(bon);
+    /* Le panier est rangé dans une colonne qui s'arrête au-dessus du bon de commande */
+    var cote = el('div', 'bq-cote'); cote.appendChild(boite);
+    bq.appendChild(filtres); bq.appendChild(main); bq.appendChild(cote); bq.appendChild(bon);
     filtrer(); afficher();
   }
 
