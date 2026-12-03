@@ -1,0 +1,166 @@
+/* ===== BOUTIQUE · ASTRA LUNA =====
+   Ce fichier est hébergé en externe et chargé par le CSS du forum (@import).
+   La boutique vit dans le premier message d'un sujet : <div class="bq-boutique">.
+   Le moteur (boutique.js) construit les filtres, le panier et le bon de commande.
+   Les couleurs suivent le thème du forum (clair / sombre). */
+
+/* =====================================================================
+   LE PREMIER MESSAGE : on retire le cadre habituel du sujet
+   (le staff garde la barre de date et de boutons pour pouvoir modifier)
+   ===================================================================== */
+.post:has(.bq-boutique){background:none!important;border:0!important}
+.post:has(.bq-boutique) .inner{padding:0!important;gap:0!important}
+.post:has(.bq-boutique) .inner.wave-set-bg:before,.post:has(.bq-boutique) .inner.wave-set-bg:after{display:none!important}
+.post:has(.bq-boutique) :is(.prisld-posting-top,.prisld-posting-b,.prisld-top-cover,.prisld-postprofile,.signature_div,.al-votes,.vote){display:none!important}
+html.bq-staff .post:has(.bq-boutique) .prisld-posting-b{display:flex!important;margin-bottom:var(--gap-size-2,15px)}
+.post:has(.bq-boutique) .postbody{background:none!important;border:0!important;overflow:visible!important;width:100%!important}
+.post:has(.bq-boutique) .postbody .content{padding:0!important}
+
+/* =====================================================================
+   LA BOUTIQUE
+   ===================================================================== */
+.bq-boutique{--b1:var(--prisld-1,#fcfcfc);--b2:var(--prisld-2,#f7f7f7);--bd:var(--prisld-c-border-1,#e3e3e3);--tx:var(--prisld-txt-1,#3a3a3a);--ac:var(--prisld-color-3,#5C8FCB);--act:var(--prisld-txt-3,#fdfdfd);--om:color-mix(in srgb,var(--ac) 45%,#000);background:var(--b1);color:var(--tx);border:1px solid var(--bd);border-radius:20px;overflow:clip;font:400 14px/1.6 Roboto,sans-serif;text-align:left}
+.bq-boutique *{box-sizing:border-box}
+.bq-boutique>br,.bq-boutique+br,.bq>br,.bq-banniere br{display:none}
+.bq-boutique button{cursor:pointer;font-family:inherit;margin:0}
+
+/* ---------- Bannière ---------- */
+.bq-banniere{position:relative;display:flex;align-items:center;gap:30px;height:170px;padding:0 30px 0 20px;background:var(--b2);border-bottom:10px solid var(--ac);overflow:hidden}
+.bq-banniere>i{position:absolute!important;right:24px;font-size:130px;line-height:1;color:var(--ac);opacity:.25}
+.bq-rond{flex:none;width:140px;height:140px;border-radius:50%;border:1px solid var(--bd);outline:2px solid var(--ac);outline-offset:1px;padding:8px;background:var(--b1);position:relative;z-index:2}
+.bq-rond>*,.bq-rond img{display:block;width:100%!important;height:100%!important;border-radius:50%;object-fit:cover;overflow:hidden}
+.bq-rond-vide{background:var(--prisld-deg,linear-gradient(90deg,#F3C4B6,#82bcff));display:flex!important;align-items:center;justify-content:center;font-size:52px;color:#fff}
+.bq-banniere>div:last-child{position:relative;z-index:2;min-width:0}
+.bq-banniere b,.bq-banniere strong{display:block;margin:0 0 10px;font:700 42px/1 Poppins,sans-serif;text-transform:uppercase;background:var(--prisld-deg,linear-gradient(90deg,#F3C4B6,#82bcff));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.bq-banniere span{display:block;width:fit-content;background:var(--b1);border:1px solid var(--bd);border-radius:5px;padding:8px 12px;font:700 14px/1 Quicksand,sans-serif;text-transform:uppercase}
+.bq-intro{margin:22px 24px 0;background:var(--b2);border:1px solid var(--bd);border-left:5px solid var(--ac);border-radius:10px;padding:14px 18px;font:600 14px/1.7 Quicksand,sans-serif}
+
+/* ---------- Zone : filtres en haut, vitrine à gauche, panier à droite, bon en bas ---------- */
+.bq{display:grid;grid-template-columns:1fr 300px;grid-template-areas:"filtres filtres" "main panier" "bon bon";gap:22px;align-items:start;padding:22px 24px 26px}
+
+/* ---------- Barre de filtres ---------- */
+.bq-filtres{grid-area:filtres;display:grid;gap:11px;background:var(--b2);border:1px solid var(--bd);border-radius:15px;padding:14px 16px}
+.bq-rang{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.bq-rang>span{min-width:100px;font:700 11px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;opacity:.7}
+.bq-boutique .bq-puce{display:inline-flex;align-items:center;gap:6px;background:var(--b1);color:var(--tx);border:1px solid var(--bd);border-radius:5px;padding:6px 11px;font:700 12px/1.2 Quicksand,sans-serif;text-transform:uppercase;letter-spacing:.4px;transition:.2s}
+.bq-puce i{color:var(--ac);font-size:14px}
+.bq-puce small{font:700 10px Poppins,sans-serif;opacity:.55}
+.bq-boutique .bq-puce:hover{border-color:var(--ac)}
+.bq-boutique .bq-puce.on{background:var(--ac);color:var(--act);border-color:transparent;box-shadow:3px 3px var(--om)}
+.bq-puce.on i,.bq-puce.on small{color:inherit;opacity:1}
+.bq-recherche{position:relative;flex:1;min-width:220px}
+.bq-recherche i{position:absolute!important;left:10px;top:50%;transform:translateY(-50%);color:var(--ac);font-size:14px;z-index:2}
+.bq-boutique .bq-recherche input,.bq-boutique select.bq-tri{width:100%!important;background:var(--b1)!important;color:var(--tx)!important;border:1px solid var(--bd)!important;border-radius:8px;padding:8px 10px 8px 31px!important;margin:0!important;height:auto!important;font:600 13px Quicksand,sans-serif!important;outline:0}
+.bq-boutique .bq-recherche input:focus,.bq-boutique select.bq-tri:focus{border-color:var(--ac)!important}
+.bq-boutique select.bq-tri{width:auto!important;padding-left:10px!important;cursor:pointer}
+.bq-boutique .bq-raz{background:none;border:0;padding:0 4px;color:var(--tx);font:700 10px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;opacity:.55;text-decoration:underline dotted!important;text-underline-offset:3px}
+.bq-boutique .bq-raz:hover{opacity:1}
+
+/* ---------- Vitrine ---------- */
+.bq-main{grid-area:main;min-width:0}
+.bq-titre{display:flex;align-items:center;gap:10px;margin-bottom:12px;font:700 19px Poppins,sans-serif;text-transform:uppercase;color:var(--ac)}
+.bq-titre:after{content:"";flex:1;height:3px;border-radius:10px;background:var(--bd)}
+.bq-titre small{order:2;font:700 10px Poppins,sans-serif;letter-spacing:.5px;color:var(--tx);opacity:.55}
+.bq-vitrine{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px;max-height:660px;overflow-y:auto;padding:2px 10px 8px 2px;scrollbar-width:thin;scrollbar-color:var(--ac) transparent}
+.bq-rien{grid-column:1/-1;padding:30px;text-align:center;border:1px dashed var(--bd);border-radius:15px;font:600 13px Quicksand,sans-serif;opacity:.7}
+
+/* ---------- Carte d'article ---------- */
+.bq-carte{display:flex;flex-direction:column;gap:10px;background:var(--b2);border:1px solid var(--bd);border-radius:15px;padding:13px 14px 14px}
+.bq-carte.bq-cache{display:none}
+.bq-chaut{display:flex;align-items:center;gap:13px}
+.bq-img{flex:none;width:64px;height:64px;border-radius:12px;border:1px solid var(--bd);box-shadow:4px 4px var(--ac);overflow:hidden;background:var(--b1)}
+.bq-img img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;margin:0!important;border:0!important}
+.bq-vide{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--b1))}
+.bq-nom{min-width:0}
+.bq-cat{display:flex;align-items:center;gap:5px;font:700 10px/1.2 Quicksand,sans-serif;text-transform:uppercase;letter-spacing:.5px;opacity:.75}
+.bq-cat i{color:var(--ac);font-size:12px}
+.bq-nom b{display:block;margin-top:3px;font:600 14px/1.25 Poppins,sans-serif;text-transform:uppercase}
+.bq-tags{display:flex;flex-wrap:wrap;gap:6px}
+.bq-tags span{display:inline-flex;align-items:center;gap:5px;background:var(--b1);border:1px solid var(--bd);border-radius:5px;padding:3px 8px;font:700 10.5px/1.3 Quicksand,sans-serif;text-transform:uppercase;letter-spacing:.3px}
+.bq-tags span i{color:var(--ac)}
+.bq-desc{max-height:calc(3 * 1.5em);overflow-y:auto;font:400 12.5px/1.5 Roboto,sans-serif;opacity:.85;padding-right:4px;scrollbar-width:thin;scrollbar-color:var(--ac) transparent}
+.bq-cbas{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:10px;border-top:1px dashed var(--bd)}
+.bq-prix{display:flex;align-items:baseline;gap:5px;margin-right:auto}
+.bq-prix strong{font:700 22px/1 Quicksand,sans-serif;color:var(--ac)}
+.bq-prix small{font:600 10px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;opacity:.65}
+.bq-qte{display:flex;align-items:center;flex:none;background:var(--b1);border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.bq-boutique .bq-qte button{width:26px;height:30px;border:0;background:transparent;color:var(--ac);font-size:12px;display:flex;align-items:center;justify-content:center;padding:0}
+.bq-boutique .bq-qte button:hover{background:var(--b2)}
+.bq-boutique .bq-qte input{width:30px!important;height:30px!important;border:0!important;border-radius:0;background:transparent!important;color:var(--tx)!important;text-align:center;font:700 13px Quicksand,sans-serif!important;outline:0;padding:0!important;margin:0!important}
+.bq-boutique .bq-ajouter{display:flex;align-items:center;justify-content:center;gap:6px;height:34px;background:var(--ac);color:var(--act);border:1px solid var(--bd);border-radius:8px;font:700 11px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;box-shadow:3px 3px var(--om);transition:.2s}
+.bq-boutique .bq-ajouter:hover{transform:translate(1px,1px);box-shadow:2px 2px var(--om)}
+.bq-boutique .bq-ajouter.bq-ok{background:#56B37F;color:#161616}
+
+/* ---------- Panier (colonne de droite, reste visible sous la barre du forum) ---------- */
+.bq-panier{grid-area:panier;position:sticky;top:115px;background:var(--b2);border:1px solid var(--bd);border-radius:15px;overflow:hidden}
+.bq-ptete{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px dashed var(--bd)}
+.bq-ptete>i{width:28px;height:28px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:5px;background:var(--b1);border:1px solid var(--bd);color:var(--ac);font-size:15px}
+.bq-ptete>b{font:700 15px Poppins,sans-serif;text-transform:uppercase}
+.bq-ptete>span{margin-left:auto;background:var(--ac);color:var(--act);font:700 10px/1.2 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;padding:4px 8px;border-radius:5px}
+.bq-lignes{max-height:330px;overflow-y:auto;padding:2px 14px;scrollbar-width:thin;scrollbar-color:var(--ac) transparent}
+.bq-pvide{padding:26px 6px;text-align:center;font:600 13px/1.5 Quicksand,sans-serif;opacity:.6}
+.bq-pvide i{display:block;font-size:30px;margin-bottom:4px;color:var(--ac)}
+.bq-ligne{display:grid;grid-template-columns:1fr auto;gap:7px 10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--bd)}
+.bq-ligne:last-child{border-bottom:0}
+.bq-ligne>div:first-child b{display:block;font:600 12.5px/1.25 Poppins,sans-serif;text-transform:uppercase}
+.bq-ligne>div:first-child small{font:600 11px Quicksand,sans-serif;opacity:.65}
+.bq-ligne>strong{font:700 15px Quicksand,sans-serif;color:var(--ac);text-align:right}
+.bq-ligne .bq-qte{justify-self:start}
+.bq-boutique .bq-ligne .bq-qte button{height:26px;width:24px}
+.bq-boutique .bq-ligne .bq-qte input{height:26px!important;width:28px!important;font-size:12px!important}
+.bq-boutique .bq-retirer{justify-self:end;width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:var(--b1);border:1px solid var(--bd);border-radius:6px;color:var(--tx);font-size:12px;opacity:.7;padding:0}
+.bq-boutique .bq-retirer:hover{opacity:1;border-color:#D95C5C;color:#D95C5C}
+.bq-ppied{display:grid;gap:10px;padding:12px 14px 14px;border-top:1px solid var(--bd);background:var(--b1)}
+.bq-total{display:flex;align-items:center;gap:8px}
+.bq-total>b{background:var(--ac);color:var(--act);font:600 10px/1.2 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;padding:5px 8px;border-radius:5px}
+.bq-total>strong{margin-left:auto;font:700 26px/1 Quicksand,sans-serif;color:var(--ac)}
+.bq-total>small{font:600 10px Poppins,sans-serif;text-transform:uppercase;opacity:.65}
+.bq-boutique textarea.bq-note{display:block;width:100%!important;height:58px;resize:vertical;background:var(--b2)!important;color:var(--tx)!important;border:1px solid var(--bd)!important;border-radius:8px;padding:8px 10px!important;margin:0!important;font:600 12.5px/1.5 Quicksand,sans-serif!important;outline:0}
+.bq-boutique textarea.bq-note:focus{border-color:var(--ac)!important}
+.bq-boutique .bq-generer{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--ac);color:var(--act);border:1px solid var(--bd);border-radius:10px;padding:11px;font:700 12px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.8px;box-shadow:4px 4px var(--om);transition:.2s}
+.bq-boutique .bq-generer:hover{transform:translate(2px,2px);box-shadow:2px 2px var(--om)}
+.bq-boutique .bq-vider{justify-self:center;background:none;border:0;padding:0;color:var(--tx);font:700 10px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;opacity:.6;text-decoration:underline dotted!important;text-underline-offset:3px}
+.bq-boutique .bq-vider:hover{opacity:1}
+.bq-panier.bq-vide .bq-generer,.bq-panier.bq-vide .bq-vider{opacity:.4;pointer-events:none;box-shadow:none}
+
+/* ---------- Bon de commande à copier ---------- */
+.bq-bon{grid-area:bon;display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;background:var(--b2);border:1px dashed var(--ac);border-radius:15px;padding:16px 18px 18px}
+.bq-bon.bq-on{display:grid}
+.bq-bon>.bq-titre{grid-column:1/-1;margin:0}
+.bq-etapes{display:grid;gap:8px;margin-bottom:14px}
+.bq-etapes div{display:flex;align-items:flex-start;gap:10px;font:600 13px/1.5 Quicksand,sans-serif}
+.bq-etapes b{flex:none;min-width:22px;font:700 16px/1.3 Quicksand,sans-serif;color:var(--ac)}
+.bq-code{position:relative}
+.bq-boutique .bq-code textarea{display:block;width:100%!important;height:170px;resize:vertical;background:var(--b1)!important;color:var(--tx)!important;border:1px solid var(--bd)!important;border-radius:8px;padding:10px!important;margin:0!important;font:11.5px/1.5 monospace!important;white-space:pre;outline:0;scrollbar-width:thin;scrollbar-color:var(--ac) transparent}
+.bq-boutique .bq-copier{position:absolute!important;top:-12px;right:12px;background:var(--b1);color:var(--tx);border:1px solid var(--bd);border-radius:5px;padding:5px 11px;font:700 10px/1.2 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;box-shadow:3px 3px var(--ac);transition:.2s}
+.bq-boutique .bq-copier:hover{transform:translate(1px,1px);box-shadow:2px 2px var(--ac)}
+.bq-boutique .bq-copier.bq-ok{background:var(--ac);color:var(--act)}
+
+/* ---------- Sans le moteur (aperçu du message) : simple liste lisible ---------- */
+.bq:not(.bq-pret){display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));grid-template-areas:none;gap:10px}
+.bq:not(.bq-pret) .bq-article{background:var(--b2);border:1px solid var(--bd);border-radius:10px;padding:10px;font-size:12px}
+.bq:not(.bq-pret) .bq-article img{display:block;width:48px!important;height:48px!important;border-radius:8px;margin-bottom:6px}
+.bq:not(.bq-pret) .bq-article br{display:none}
+.bq:not(.bq-pret) .bq-article>*{display:block}
+
+/* =====================================================================
+   BON DE COMMANDE POSTÉ PAR LE JOUEUR
+   Prend tout seul la couleur du groupe du membre (ou celle d'une classe de groupe)
+   ===================================================================== */
+.al-commande{--c:var(--al-g,var(--groups,var(--prisld-color-3,#5C8FCB)));max-width:540px;background:var(--prisld-2,#f7f7f7);color:var(--prisld-txt-1,#3a3a3a);border:1px solid var(--prisld-c-border-1,#e3e3e3);border-top:5px solid var(--c);border-radius:15px;padding:12px 16px 14px;text-align:left;box-sizing:border-box}
+.al-commande>br{display:none}
+.al-commande>b,.al-commande>strong{display:flex;align-items:center;gap:8px;padding-bottom:9px;margin-bottom:4px;border-bottom:1px dashed var(--prisld-c-border-1,#e3e3e3);font:700 14px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.3px}
+.al-commande>b:before,.al-commande>strong:before{content:"✦";font:400 15px/1 sans-serif;color:var(--c)}
+.al-commande>div{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--prisld-c-border-1,#e3e3e3);font:600 13px/1.4 Quicksand,sans-serif}
+.al-commande>div>span{flex:none;min-width:34px;font:700 13px Quicksand,sans-serif;color:var(--c)}
+.al-commande>div>span:before{content:"× "}
+.al-commande>div>i{margin-left:auto;font-style:normal;font-weight:700;white-space:nowrap}
+.al-commande>div>i:after,.al-commande>em>i:after{content:" steloj";font:600 9px Poppins,sans-serif;font-style:normal;text-transform:uppercase;opacity:.65}
+.al-commande>em{display:flex;align-items:center;gap:8px;margin-top:10px;font-style:normal}
+.al-commande>em:before{content:"Total";background:var(--c);color:#161616;font:600 10px/1.2 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;padding:5px 8px;border-radius:5px}
+.al-commande>em>i{margin-left:auto;font:700 22px/1 Quicksand,sans-serif;font-style:normal;color:var(--c)}
+.al-commande>small{display:block;margin-top:12px;background:var(--prisld-1,#fcfcfc);border:1px solid var(--prisld-c-border-1,#e3e3e3);border-left:3px solid var(--c);border-radius:8px;padding:8px 10px;font:600 12px/1.5 Quicksand,sans-serif}
+.al-commande>small:empty{display:none}
+/* L'aperçu dans la boutique garde la couleur de la boutique */
+.bq-bon .al-commande{--c:var(--ac)}
+.bq-bon .al-commande>em:before{color:var(--act)}
