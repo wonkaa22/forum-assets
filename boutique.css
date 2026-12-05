@@ -1,167 +1,174 @@
-/* ===== BOUTIQUE · ASTRA LUNA =====
-   Ce fichier est hébergé en externe et chargé par le CSS du forum (@import).
-   La boutique vit dans le premier message d'un sujet : <div class="bq-boutique">.
-   Le moteur (boutique.js) construit les filtres, le panier et le bon de commande.
-   Les couleurs suivent le thème du forum (clair / sombre). */
+/* ===== CHATBOX · ASTRA LUNA =====
+   Hébergé sur GitHub Pages et importé en tête du CSS du forum (@import).
+   La chatbox est une page à part (/chatbox/index.forum) qui charge le CSS du forum :
+   tout est donc préfixé par body.chatbox pour ne toucher qu'elle.
+   Le thème sombre est transmis par chatbox.js (attribut data-theme sur la page de la chatbox). */
+
+/* Icônes Phosphor, sous un nom à nous (la page de la chatbox ne charge pas celles du forum) */
+@font-face{font-family:"AL-Phosphor";src:url("https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/Phosphor-Fill.woff2") format("woff2");font-display:block}
 
 /* =====================================================================
-   LE PREMIER MESSAGE : on retire le cadre habituel du sujet
-   (le staff garde la barre de date et de boutons pour pouvoir modifier)
+   STRUCTURE : en-tête en haut, membres à gauche, messages à droite, écriture en bas
    ===================================================================== */
-.post:has(.bq-boutique){background:none!important;border:0!important}
-.post:has(.bq-boutique) .inner{padding:0!important;gap:0!important}
-.post:has(.bq-boutique) .inner.wave-set-bg:before,.post:has(.bq-boutique) .inner.wave-set-bg:after{display:none!important}
-.post:has(.bq-boutique) :is(.prisld-posting-top,.prisld-posting-b,.prisld-top-cover,.prisld-postprofile,.signature_div,.al-votes,.vote){display:none!important}
-html.bq-staff .post:has(.bq-boutique) .prisld-posting-b{display:flex!important;margin-bottom:var(--gap-size-2,15px)}
-.post:has(.bq-boutique) .postbody{background:none!important;border:0!important;overflow:visible!important;width:100%!important}
-.post:has(.bq-boutique) .postbody .content{padding:0!important}
+body.chatbox{--ac:var(--prisld-color-3,#5C8FCB);--act:var(--prisld-txt-3,#fdfdfd);--om:color-mix(in srgb,var(--ac) 45%,#000);--b0:var(--prisld-0,#f3f3f3);--b1:var(--prisld-1,#fcfcfc);--b2:var(--prisld-2,#f7f7f7);--bd:var(--prisld-c-border-1,#e3e3e3);--tx:var(--prisld-txt-1,#3a3a3a);
+  display:grid!important;grid-template-columns:210px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"h h" "m c" "f f";
+  height:100vh;margin:0!important;padding:0!important;overflow:hidden;background:var(--b1)!important;color:var(--tx)!important;font:400 14px/1.5 Roboto,sans-serif}
+body.chatbox *{box-sizing:border-box}
+body.chatbox #tab_selector_cb:empty{display:none}
+/* On annule les positions imposées par la chatbox de Forumactif */
+body.chatbox #chatbox_header,body.chatbox #chatbox_members,body.chatbox #chatbox,body.chatbox #chatbox_footer{position:static!important;inset:auto!important;float:none!important;width:auto!important;height:auto!important;margin:0!important;border-radius:0!important;box-shadow:none!important}
+.al-cb-ico,body.chatbox .chat-title:before,body.chatbox #chatbox_main_options a:before,body.chatbox .text-field label:before,body.chatbox #divsmilies:before,body.chatbox .al-cb-theme:before,body.chatbox .cb_connect_button span:before{font-family:"AL-Phosphor"!important;font-weight:normal;font-style:normal;line-height:1;text-transform:none;-webkit-font-smoothing:antialiased}
 
 /* =====================================================================
-   LA BOUTIQUE
+   EN-TÊTE
    ===================================================================== */
-.bq-boutique{--b1:var(--prisld-1,#fcfcfc);--b2:var(--prisld-2,#f7f7f7);--bd:var(--prisld-c-border-1,#e3e3e3);--tx:var(--prisld-txt-1,#3a3a3a);--ac:var(--prisld-color-3,#5C8FCB);--act:var(--prisld-txt-3,#fdfdfd);--om:color-mix(in srgb,var(--ac) 45%,#000);background:var(--b1);color:var(--tx);border:1px solid var(--bd);border-radius:20px;overflow:clip;font:400 14px/1.6 Roboto,sans-serif;text-align:left}
-.bq-boutique *{box-sizing:border-box}
-.bq-boutique>br,.bq-boutique+br,.bq>br,.bq-banniere br{display:none}
-.bq-boutique button{cursor:pointer;font-family:inherit;margin:0}
-
-/* ---------- Bannière ---------- */
-.bq-banniere{position:relative;display:flex;align-items:center;gap:30px;height:170px;padding:0 30px 0 20px;background:var(--b2);border-bottom:10px solid var(--ac);overflow:hidden}
-.bq-banniere>i{position:absolute!important;right:24px;font-size:130px;line-height:1;color:var(--ac);opacity:.25}
-.bq-rond{flex:none;width:140px;height:140px;border-radius:50%;border:1px solid var(--bd);outline:2px solid var(--ac);outline-offset:1px;padding:8px;background:var(--b1);position:relative;z-index:2}
-.bq-rond>*,.bq-rond img{display:block;width:100%!important;height:100%!important;border-radius:50%;object-fit:cover;overflow:hidden}
-.bq-rond-vide{background:var(--prisld-deg,linear-gradient(90deg,#F3C4B6,#82bcff));display:flex!important;align-items:center;justify-content:center;font-size:52px;color:#fff}
-.bq-banniere>div:last-child{position:relative;z-index:2;min-width:0}
-.bq-banniere b,.bq-banniere strong{display:block;margin:0 0 10px;font:700 42px/1 Poppins,sans-serif;text-transform:uppercase;background:var(--prisld-deg,linear-gradient(90deg,#F3C4B6,#82bcff));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.bq-banniere span{display:block;width:fit-content;background:var(--b1);border:1px solid var(--bd);border-radius:5px;padding:8px 12px;font:700 14px/1 Quicksand,sans-serif;text-transform:uppercase}
-.bq-intro{margin:22px 24px 0;background:var(--b2);border:1px solid var(--bd);border-left:5px solid var(--ac);border-radius:10px;padding:14px 18px;font:600 14px/1.7 Quicksand,sans-serif}
-
-/* ---------- Zone : filtres en haut, vitrine à gauche, panier à droite, bon en bas ---------- */
-.bq{display:grid;grid-template-columns:1fr 300px;grid-template-areas:"filtres filtres" "main panier" "bon bon";gap:22px;align-items:start;padding:22px 24px 26px}
-
-/* ---------- Barre de filtres ---------- */
-.bq-filtres{grid-area:filtres;display:grid;gap:11px;background:var(--b2);border:1px solid var(--bd);border-radius:15px;padding:14px 16px}
-.bq-rang{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.bq-rang>span{min-width:100px;font:700 11px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;opacity:.7}
-.bq-boutique .bq-puce{display:inline-flex;align-items:center;gap:6px;background:var(--b1);color:var(--tx);border:1px solid var(--bd);border-radius:5px;padding:6px 11px;font:700 12px/1.2 Quicksand,sans-serif;text-transform:uppercase;letter-spacing:.4px;transition:.2s}
-.bq-puce i{color:var(--ac);font-size:14px}
-.bq-puce small{font:700 10px Poppins,sans-serif;opacity:.55}
-.bq-boutique .bq-puce:hover{border-color:var(--ac)}
-.bq-boutique .bq-puce.on{background:var(--ac);color:var(--act);border-color:transparent;box-shadow:3px 3px var(--om)}
-.bq-puce.on i,.bq-puce.on small{color:inherit;opacity:1}
-.bq-recherche{position:relative;flex:1;min-width:220px}
-.bq-recherche i{position:absolute!important;left:10px;top:50%;transform:translateY(-50%);color:var(--ac);font-size:14px;z-index:2}
-.bq-boutique .bq-recherche input,.bq-boutique select.bq-tri{width:100%!important;background:var(--b1)!important;color:var(--tx)!important;border:1px solid var(--bd)!important;border-radius:8px;padding:8px 10px 8px 31px!important;margin:0!important;height:auto!important;font:600 13px Quicksand,sans-serif!important;outline:0}
-.bq-boutique .bq-recherche input:focus,.bq-boutique select.bq-tri:focus{border-color:var(--ac)!important}
-.bq-boutique select.bq-tri{width:auto!important;padding-left:10px!important;cursor:pointer}
-.bq-boutique .bq-raz{background:none;border:0;padding:0 4px;color:var(--tx);font:700 10px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;opacity:.55;text-decoration:underline dotted!important;text-underline-offset:3px}
-.bq-boutique .bq-raz:hover{opacity:1}
-
-/* ---------- Vitrine ---------- */
-.bq-main{grid-area:main;min-width:0}
-.bq-titre{display:flex;align-items:center;gap:10px;margin-bottom:12px;font:700 19px Poppins,sans-serif;text-transform:uppercase;color:var(--ac)}
-.bq-titre:after{content:"";flex:1;height:3px;border-radius:10px;background:var(--bd)}
-.bq-titre small{order:2;font:700 10px Poppins,sans-serif;letter-spacing:.5px;color:var(--tx);opacity:.55}
-.bq-vitrine{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px;max-height:660px;overflow-y:auto;padding:2px 10px 8px 2px;scrollbar-width:thin;scrollbar-color:var(--ac) transparent}
-.bq-rien{grid-column:1/-1;padding:30px;text-align:center;border:1px dashed var(--bd);border-radius:15px;font:600 13px Quicksand,sans-serif;opacity:.7}
-
-/* ---------- Carte d'article ---------- */
-.bq-carte{display:flex;flex-direction:column;gap:10px;background:var(--b2);border:1px solid var(--bd);border-radius:15px;padding:13px 14px 14px}
-.bq-carte.bq-cache{display:none}
-.bq-chaut{display:flex;align-items:center;gap:13px}
-.bq-img{flex:none;width:64px;height:64px;border-radius:12px;border:1px solid var(--bd);box-shadow:4px 4px var(--ac);overflow:hidden;background:var(--b1)}
-.bq-img img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;margin:0!important;border:0!important}
-.bq-vide{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--b1))}
-.bq-nom{min-width:0}
-.bq-cat{display:flex;align-items:center;gap:5px;font:700 10px/1.2 Quicksand,sans-serif;text-transform:uppercase;letter-spacing:.5px;opacity:.75}
-.bq-cat i{color:var(--ac);font-size:12px}
-.bq-nom b{display:block;margin-top:3px;font:600 14px/1.25 Poppins,sans-serif;text-transform:uppercase}
-.bq-tags{display:flex;flex-wrap:wrap;gap:6px}
-.bq-tags span{display:inline-flex;align-items:center;gap:5px;background:var(--b1);border:1px solid var(--bd);border-radius:5px;padding:3px 8px;font:700 10.5px/1.3 Quicksand,sans-serif;text-transform:uppercase;letter-spacing:.3px}
-.bq-tags span i{color:var(--ac)}
-.bq-desc{max-height:calc(3 * 1.5em);overflow-y:auto;font:400 12.5px/1.5 Roboto,sans-serif;opacity:.85;padding-right:4px;scrollbar-width:thin;scrollbar-color:var(--ac) transparent}
-.bq-cbas{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:10px;border-top:1px dashed var(--bd)}
-.bq-prix{display:flex;align-items:baseline;gap:5px;margin-right:auto}
-.bq-prix strong{font:700 22px/1 Quicksand,sans-serif;color:var(--ac)}
-.bq-prix small{font:600 10px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;opacity:.65}
-.bq-qte{display:flex;align-items:center;flex:none;background:var(--b1);border:1px solid var(--bd);border-radius:8px;overflow:hidden}
-.bq-boutique .bq-qte button{width:26px;height:30px;border:0;background:transparent;color:var(--ac);font-size:12px;display:flex;align-items:center;justify-content:center;padding:0}
-.bq-boutique .bq-qte button:hover{background:var(--b2)}
-.bq-boutique .bq-qte input{width:30px!important;height:30px!important;border:0!important;border-radius:0;background:transparent!important;color:var(--tx)!important;text-align:center;font:700 13px Quicksand,sans-serif!important;outline:0;padding:0!important;margin:0!important}
-.bq-boutique .bq-ajouter{display:flex;align-items:center;justify-content:center;gap:6px;height:34px;background:var(--ac);color:var(--act);border:1px solid var(--bd);border-radius:8px;font:700 11px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;box-shadow:3px 3px var(--om);transition:.2s}
-.bq-boutique .bq-ajouter:hover{transform:translate(1px,1px);box-shadow:2px 2px var(--om)}
-.bq-boutique .bq-ajouter.bq-ok{background:#56B37F;color:#161616}
-
-/* ---------- Panier (colonne de droite, reste visible sous la barre du forum) ---------- */
-.bq-cote{grid-area:panier;align-self:stretch;min-width:0}
-.bq-panier{position:sticky;top:115px;background:var(--b2);border:1px solid var(--bd);border-radius:15px;overflow:hidden}
-.bq-ptete{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px dashed var(--bd)}
-.bq-ptete>i{width:28px;height:28px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:5px;background:var(--b1);border:1px solid var(--bd);color:var(--ac);font-size:15px}
-.bq-ptete>b{font:700 15px Poppins,sans-serif;text-transform:uppercase}
-.bq-ptete>span{margin-left:auto;background:var(--ac);color:var(--act);font:700 10px/1.2 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;padding:4px 8px;border-radius:5px}
-.bq-lignes{max-height:330px;overflow-y:auto;padding:2px 14px;scrollbar-width:thin;scrollbar-color:var(--ac) transparent}
-.bq-pvide{padding:26px 6px;text-align:center;font:600 13px/1.5 Quicksand,sans-serif;opacity:.6}
-.bq-pvide i{display:block;font-size:30px;margin-bottom:4px;color:var(--ac)}
-.bq-ligne{display:grid;grid-template-columns:1fr auto;gap:7px 10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--bd)}
-.bq-ligne:last-child{border-bottom:0}
-.bq-ligne>div:first-child b{display:block;font:600 12.5px/1.25 Poppins,sans-serif;text-transform:uppercase}
-.bq-ligne>div:first-child small{font:600 11px Quicksand,sans-serif;opacity:.65}
-.bq-ligne>strong{font:700 15px Quicksand,sans-serif;color:var(--ac);text-align:right}
-.bq-ligne .bq-qte{justify-self:start}
-.bq-boutique .bq-ligne .bq-qte button{height:26px;width:24px}
-.bq-boutique .bq-ligne .bq-qte input{height:26px!important;width:28px!important;font-size:12px!important}
-.bq-boutique .bq-retirer{justify-self:end;width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:var(--b1);border:1px solid var(--bd);border-radius:6px;color:var(--tx);font-size:12px;opacity:.7;padding:0}
-.bq-boutique .bq-retirer:hover{opacity:1;border-color:#D95C5C;color:#D95C5C}
-.bq-ppied{display:grid;gap:10px;padding:12px 14px 14px;border-top:1px solid var(--bd);background:var(--b1)}
-.bq-total{display:flex;align-items:center;gap:8px}
-.bq-total>b{background:var(--ac);color:var(--act);font:600 10px/1.2 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;padding:5px 8px;border-radius:5px}
-.bq-total>strong{margin-left:auto;font:700 26px/1 Quicksand,sans-serif;color:var(--ac)}
-.bq-total>small{font:600 10px Poppins,sans-serif;text-transform:uppercase;opacity:.65}
-.bq-boutique textarea.bq-note{display:block;width:100%!important;height:58px;resize:vertical;background:var(--b2)!important;color:var(--tx)!important;border:1px solid var(--bd)!important;border-radius:8px;padding:8px 10px!important;margin:0!important;font:600 12.5px/1.5 Quicksand,sans-serif!important;outline:0}
-.bq-boutique textarea.bq-note:focus{border-color:var(--ac)!important}
-.bq-boutique .bq-generer{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--ac);color:var(--act);border:1px solid var(--bd);border-radius:10px;padding:11px;font:700 12px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.8px;box-shadow:4px 4px var(--om);transition:.2s}
-.bq-boutique .bq-generer:hover{transform:translate(2px,2px);box-shadow:2px 2px var(--om)}
-.bq-boutique .bq-vider{justify-self:center;background:none;border:0;padding:0;color:var(--tx);font:700 10px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;opacity:.6;text-decoration:underline dotted!important;text-underline-offset:3px}
-.bq-boutique .bq-vider:hover{opacity:1}
-.bq-panier.bq-panier-vide .bq-generer,.bq-panier.bq-panier-vide .bq-vider{opacity:.4;pointer-events:none;box-shadow:none}
-
-/* ---------- Bon de commande à copier ---------- */
-.bq-bon{grid-area:bon;display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;background:var(--b2);border:1px dashed var(--ac);border-radius:15px;padding:16px 18px 18px}
-.bq-bon.bq-on{display:grid}
-.bq-bon>.bq-titre{grid-column:1/-1;margin:0}
-.bq-etapes{display:grid;gap:8px;margin-bottom:14px}
-.bq-etapes div{display:flex;align-items:flex-start;gap:10px;font:600 13px/1.5 Quicksand,sans-serif}
-.bq-etapes b{flex:none;min-width:22px;font:700 16px/1.3 Quicksand,sans-serif;color:var(--ac)}
-.bq-code{position:relative}
-.bq-boutique .bq-code textarea{display:block;width:100%!important;height:170px;resize:vertical;background:var(--b1)!important;color:var(--tx)!important;border:1px solid var(--bd)!important;border-radius:8px;padding:10px!important;margin:0!important;font:11.5px/1.5 monospace!important;white-space:pre;outline:0;scrollbar-width:thin;scrollbar-color:var(--ac) transparent}
-.bq-boutique .bq-copier{position:absolute!important;top:-12px;right:12px;background:var(--b1);color:var(--tx);border:1px solid var(--bd);border-radius:5px;padding:5px 11px;font:700 10px/1.2 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;box-shadow:3px 3px var(--ac);transition:.2s}
-.bq-boutique .bq-copier:hover{transform:translate(1px,1px);box-shadow:2px 2px var(--ac)}
-.bq-boutique .bq-copier.bq-ok{background:var(--ac);color:var(--act)}
-
-/* ---------- Sans le moteur (aperçu du message) : simple liste lisible ---------- */
-.bq:not(.bq-pret){display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));grid-template-areas:none;gap:10px}
-.bq:not(.bq-pret) .bq-article{background:var(--b2);border:1px solid var(--bd);border-radius:10px;padding:10px;font-size:12px}
-.bq:not(.bq-pret) .bq-article img{display:block;width:48px!important;height:48px!important;border-radius:8px;margin-bottom:6px}
-.bq:not(.bq-pret) .bq-article br{display:none}
-.bq:not(.bq-pret) .bq-article>*{display:block}
+body.chatbox #chatbox_header{grid-area:h;display:flex!important;align-items:center;gap:12px;padding:12px 18px!important;background:var(--prisld-deg-2,linear-gradient(90deg,#F0C6BB,#8EBCF5))!important;border:0!important;border-bottom:1px solid var(--bd)!important}
+body.chatbox .chatbox-title{flex:1;min-width:0;margin:0!important;padding:0!important;background:none!important;border:0!important}
+body.chatbox .chat-title{display:inline-flex!important;align-items:center;gap:10px;color:var(--tx)!important;font:700 17px/1 Poppins,sans-serif!important;text-transform:uppercase;letter-spacing:.6px;text-decoration:none!important}
+body.chatbox .chat-title:before{content:"\e17e";width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:6px;background:var(--b1);border:1px solid var(--bd);color:var(--ac);font-size:16px}
+body.chatbox #nb-users-connected{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;padding:4px 9px!important;background:var(--b1)!important;border:1px solid var(--bd);border-radius:5px!important;color:var(--tx)!important;font:700 11px/1 Quicksand,sans-serif!important}
+body.chatbox #nb-users-connected:before{content:"";width:7px;height:7px;border-radius:50%;background:#56B37F}
+body.chatbox #nb-users-connected:empty{display:none!important}
+/* Boutons Archives / Connexion / Déconnexion */
+body.chatbox #chatbox_main_options{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:0!important;list-style:none}
+body.chatbox #chatbox_main_options li,body.chatbox #chatbox_main_options li>span{font-size:0!important;margin:0!important;padding:0!important;background:none!important}
+body.chatbox #chatbox_main_options li:before{display:none!important}
+body.chatbox #chatbox_main_options a{display:inline-flex!important;align-items:center;gap:7px;height:32px;padding:0 13px!important;background:var(--b1)!important;color:var(--tx)!important;border:1px solid var(--bd)!important;border-radius:6px!important;font:700 11px Quicksand,sans-serif!important;text-transform:uppercase;letter-spacing:.5px;text-decoration:none!important;transition:.2s}
+body.chatbox #chatbox_main_options a:hover,body.chatbox .al-cb-theme:hover{border-color:var(--ac)!important}
+body.chatbox #chatbox_main_options a span,body.chatbox #chatbox_main_options a strong{font:inherit!important}
+body.chatbox #chatbox_main_options a:before{content:"";color:var(--ac);font-size:14px}
+body.chatbox #chatbox_option_with_archives a:before{content:"\e1a0"}
+body.chatbox #chatbox_option_without_archives a:before{content:"\e058"}
+body.chatbox #chatbox_main_options a:has(#chatbox_option_disco:not([style*="none"])):before{content:"\e42a"}
+body.chatbox #chatbox_main_options a:has(#chatbox_option_co:not([style*="none"])):before{content:"\e428"}
+/* Bouton de thème (ajouté par chatbox.js) */
+body.chatbox .al-cb-theme{flex:none;width:32px;height:32px;display:flex;align-items:center;justify-content:center;padding:0;background:var(--b1);color:var(--ac);border:1px solid var(--bd);border-radius:6px;cursor:pointer;transition:.2s}
+body.chatbox .al-cb-theme:before{content:"\e330";font-size:15px}
+html[data-theme="dark"] body.chatbox .al-cb-theme:before{content:"\e472"}
 
 /* =====================================================================
-   BON DE COMMANDE POSTÉ PAR LE JOUEUR
-   Prend tout seul la couleur du groupe du membre (ou celle d'une classe de groupe)
+   MEMBRES
    ===================================================================== */
-.al-commande{--c:var(--al-g,var(--groups,var(--prisld-color-3,#5C8FCB)));max-width:540px;background:var(--prisld-2,#f7f7f7);color:var(--prisld-txt-1,#3a3a3a);border:1px solid var(--prisld-c-border-1,#e3e3e3);border-top:5px solid var(--c);border-radius:15px;padding:12px 16px 14px;text-align:left;box-sizing:border-box}
-.al-commande>br{display:none}
-.al-commande>b,.al-commande>strong{display:flex;align-items:center;gap:8px;padding-bottom:9px;margin-bottom:4px;border-bottom:1px dashed var(--prisld-c-border-1,#e3e3e3);font:700 14px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.3px}
-.al-commande>b:before,.al-commande>strong:before{content:"✦";font:400 15px/1 sans-serif;color:var(--c)}
-.al-commande>div{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--prisld-c-border-1,#e3e3e3);font:600 13px/1.4 Quicksand,sans-serif}
-.al-commande>div>span{flex:none;min-width:34px;font:700 13px Quicksand,sans-serif;color:var(--c)}
-.al-commande>div>span:before{content:"× "}
-.al-commande>div>i{margin-left:auto;font-style:normal;font-weight:700;white-space:nowrap}
-.al-commande>div>i:after,.al-commande>em>i:after{content:" steloj";font:600 9px Poppins,sans-serif;font-style:normal;text-transform:uppercase;opacity:.65}
-.al-commande>em{display:flex;align-items:center;gap:8px;margin-top:10px;font-style:normal}
-.al-commande>em:before{content:"Total";background:var(--c);color:#161616;font:600 10px/1.2 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px;padding:5px 8px;border-radius:5px}
-.al-commande>em>i{margin-left:auto;font:700 22px/1 Quicksand,sans-serif;font-style:normal;color:var(--c)}
-.al-commande>small{display:block;margin-top:12px;background:var(--prisld-1,#fcfcfc);border:1px solid var(--prisld-c-border-1,#e3e3e3);border-left:3px solid var(--c);border-radius:8px;padding:8px 10px;font:600 12px/1.5 Quicksand,sans-serif}
-.al-commande>small:empty{display:none}
-/* L'aperçu dans la boutique garde la couleur de la boutique */
-.bq-bon .al-commande{--c:var(--ac)}
-.bq-bon .al-commande>em:before{color:var(--act)}
+body.chatbox #chatbox_members{grid-area:m;overflow-y:auto!important;padding:18px 14px!important;background:var(--b2)!important;border:0!important;border-right:1px solid var(--bd)!important;scrollbar-width:thin;scrollbar-color:var(--ac) transparent}
+body.chatbox #chatbox_members .member-title{display:flex!important;align-items:center;gap:8px;margin:0 0 8px!important;padding:0!important;background:none!important;border:0!important;color:var(--ac)!important;font:700 11px Poppins,sans-serif!important;text-align:left!important;text-transform:uppercase;letter-spacing:.7px}
+body.chatbox #chatbox_members .member-title:after{content:"";flex:1;height:2px;border-radius:5px;background:var(--bd)}
+body.chatbox #chatbox_members ul{display:grid;gap:2px;margin:0 0 18px!important;padding:0!important;list-style:none}
+body.chatbox #chatbox_members li{display:flex!important;align-items:center;gap:9px;padding:6px 8px!important;border-radius:8px;font:700 13px/1.3 Quicksand,sans-serif!important;transition:.15s;cursor:pointer}
+body.chatbox #chatbox_members li:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#56B37F;box-shadow:0 0 0 3px color-mix(in srgb,#56B37F 25%,transparent)}
+body.chatbox #chatbox_members .away-users li:before{background:#D9A05C;box-shadow:0 0 0 3px color-mix(in srgb,#D9A05C 25%,transparent)}
+body.chatbox #chatbox_members li:hover{background:var(--b1)}
+body.chatbox #chatbox_members li>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0!important}
+body.chatbox #chatbox_members li .chatbox-username{font:700 13px/1.3 Quicksand,sans-serif!important}
+body.chatbox #chatbox_members .member-title.away:has(+ ul:empty){display:none!important}
+body.chatbox #chatbox_members:not(:has(li)) .member-title{display:none!important}
+body.chatbox #chatbox_members:not(:has(li)):before{content:"Personne pour l'instant.";display:block;padding:6px 4px;font:600 12px Quicksand,sans-serif;opacity:.5}
+
+/* =====================================================================
+   MESSAGES
+   ===================================================================== */
+body.chatbox #chatbox{grid-area:c;overflow-y:auto!important;padding:14px 18px!important;background:var(--b1)!important;border:0!important;scrollbar-width:thin;scrollbar-color:var(--ac) transparent}
+body.chatbox #chatbox>p{display:flex!important;align-items:flex-start;gap:12px;margin:0!important;padding:9px 12px!important;background:none!important;border:0!important;border-radius:12px;color:var(--tx)!important;transition:background .15s}
+body.chatbox #chatbox>p:before,body.chatbox #chatbox>p:after{content:none!important}
+body.chatbox #chatbox>p:hover{background:var(--b2)!important}
+body.chatbox #chatbox .user-msg{order:1;flex:1;min-width:0;display:grid!important;grid-template-columns:40px minmax(0,1fr);grid-template-areas:"a u" "a m";column-gap:12px;align-items:start}
+body.chatbox #chatbox .user-msg:not(:has(.cb-avatar)){grid-template-columns:minmax(0,1fr);grid-template-areas:"u" "m"}
+body.chatbox #chatbox .cb-avatar{grid-area:a}
+body.chatbox #chatbox .cb-avatar img{display:block;width:40px!important;height:40px!important;max-width:none!important;object-fit:cover;border-radius:10px;border:1px solid var(--bd);box-shadow:3px 3px var(--ac)}
+/* Le pseudo : on masque le « @ » et le « : » ajoutés par Forumactif */
+body.chatbox #chatbox .user{grid-area:u;font-size:0!important;line-height:1.3}
+body.chatbox #chatbox .user strong{font-size:0!important}
+body.chatbox #chatbox .user .chatbox-username{font:700 13px/1.3 Quicksand,sans-serif!important}
+body.chatbox #chatbox .user-msg .msg{grid-area:m;margin-top:2px;font:400 14.5px/1.55 Roboto,sans-serif;overflow-wrap:anywhere}
+body.chatbox #chatbox .msg a{color:var(--ac)!important;font-weight:500}
+body.chatbox #chatbox .msg img{max-width:100%;vertical-align:middle}
+body.chatbox #chatbox .date-and-time{order:3;flex:none;float:none!important;margin:0!important;padding-top:1px;font:600 10.5px Quicksand,sans-serif!important;color:var(--tx)!important;opacity:.45;transition:.15s}
+body.chatbox #chatbox>p:hover .date-and-time{opacity:.85}
+body.chatbox #chatbox>p{position:relative}
+body.chatbox #chatbox .cb_delete_msg{position:absolute!important;right:12px;bottom:8px;float:none!important;font:700 10px Quicksand,sans-serif;color:#D95C5C;opacity:0;cursor:pointer;transition:.15s}
+body.chatbox #chatbox>p:hover .cb_delete_msg{opacity:.8}
+/* Couleur par défaut (gris foncé, ou noir) : suit le thème pour rester lisible */
+body.chatbox #chatbox .msg [style*="3a3a3a" i],body.chatbox #chatbox .msg [style*="#000000"],body.chatbox #chatbox .msg [style*="#000;"],body.chatbox #chatbox .msg [style*="rgb(0, 0, 0)"],body.chatbox #chatbox .msg [style*="rgb(58, 58, 58)"]{color:var(--tx)!important}
+/* Messages automatiques (arrivée, départ, déconnexion) : pastille centrée */
+body.chatbox #chatbox>p:not(:has(.user-msg)){justify-content:center;padding:6px!important}
+body.chatbox #chatbox>p:not(:has(.user-msg)):hover{background:none!important}
+body.chatbox #chatbox>p:not(:has(.user-msg)) .date-and-time{display:none}
+body.chatbox #chatbox>p>.msg>span{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;background:var(--b2);border:1px solid var(--bd);border-radius:5px;color:var(--tx)!important;font:600 11.5px/1.4 Quicksand,sans-serif;opacity:.85}
+body.chatbox #chatbox>p>.msg>span strong,body.chatbox #chatbox>p>.msg>span em{font:inherit;font-style:normal}
+body.chatbox #chatbox>p>.msg>span:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+body.chatbox #chatbox>p>.msg>span[style*=green]:before{background:#56B37F}
+body.chatbox #chatbox>p>.msg>span[style*=red]:before{background:#D95C5C}
+
+/* ---------- Déconnecté : avatar, pseudo et bouton pour rejoindre ---------- */
+body.chatbox #cb_connect_option{position:static!important;display:flex!important;flex-direction:column;align-items:center;gap:12px;width:auto!important;height:auto!important;margin:60px auto 20px!important;padding:0!important;background:none!important;border:0!important;text-align:center}
+body.chatbox .cb_connect_avatar{width:120px!important;height:120px!important;margin:0!important;border-radius:50%!important;background-size:cover!important;background-position:center!important;border:6px solid var(--b1)!important;outline:2px solid var(--ac);outline-offset:2px;box-shadow:0 0 0 1px var(--bd)!important}
+body.chatbox .cb_connect_name{margin:6px 0 0!important;color:var(--tx)!important;font:700 20px Poppins,sans-serif!important;text-transform:uppercase;letter-spacing:.5px;text-shadow:none!important}
+body.chatbox .cb_connect_button{margin:4px 0 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+body.chatbox .cb_connect_button span{display:inline-flex!important;align-items:center;gap:8px;padding:12px 26px!important;background:var(--ac)!important;color:var(--act)!important;border:1px solid var(--bd)!important;border-radius:10px!important;font:700 12px Poppins,sans-serif!important;text-transform:uppercase;letter-spacing:.8px;text-shadow:none!important;box-shadow:4px 4px var(--om)!important;cursor:pointer;transition:.2s}
+body.chatbox .cb_connect_button span:before{content:"\e428";font-size:15px}
+body.chatbox .cb_connect_button span:hover{transform:translate(2px,2px);box-shadow:2px 2px var(--om)!important}
+
+/* =====================================================================
+   ZONE D'ÉCRITURE
+   ===================================================================== */
+body.chatbox #chatbox_footer{grid-area:f;padding:12px 18px 16px!important;background:var(--b2)!important;border:0!important;border-top:1px solid var(--bd)!important}
+body.chatbox #chatbox_footer form{margin:0}
+body.chatbox #chatbox_messenger_form{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"outils aide" "champ champ";gap:10px;align-items:center}
+body.chatbox #chatbox_messenger_form .style-buttons{grid-area:champ;float:none!important;width:auto!important;margin:0!important}
+body.chatbox #chatbox_messenger_form .right-box:not(.style-buttons){grid-area:outils;display:flex!important;align-items:center;gap:6px;float:none!important;width:auto!important;margin:0!important}
+body.chatbox #chatbox_messenger_form .right-box:not(.style-buttons):after{content:"Entrée pour envoyer";margin-left:10px;padding-left:12px;border-left:1px solid var(--bd);font:600 11px/20px Quicksand,sans-serif;opacity:.55}
+body.chatbox #help-button{grid-area:aide;float:none!important;margin:0!important}
+/* Boutons B, I, U, S, couleur, émoticônes, aide */
+body.chatbox .format-message{position:absolute!important;opacity:0;pointer-events:none}
+body.chatbox .fontbutton,body.chatbox #help-button,body.chatbox #divcolor,body.chatbox #divsmilies{display:inline-flex!important;align-items:center;justify-content:center;gap:4px;min-width:30px;height:30px;margin:0!important;padding:0 8px!important;background:var(--b1)!important;color:var(--tx)!important;border:1px solid var(--bd)!important;border-radius:6px!important;font:700 13px Quicksand,sans-serif!important;cursor:pointer;user-select:none;transition:.15s}
+body.chatbox .fontbutton:hover,body.chatbox #help-button:hover,body.chatbox #divsmilies:hover{border-color:var(--ac)!important}
+body.chatbox label[for=format-italic]{font-style:italic!important}
+body.chatbox label[for=format-underline]{text-decoration:underline}
+body.chatbox label[for=format-strike]{text-decoration:line-through}
+body.chatbox .format-message:checked+label{background:var(--ac)!important;color:var(--act)!important;border-color:transparent!important;box-shadow:2px 2px var(--om)}
+body.chatbox #divcolor-preview{width:10px;height:10px;margin:0!important;border-radius:50%;border:1px solid var(--bd)}
+body.chatbox #divsmilies img{display:none!important}
+body.chatbox #divsmilies:before{content:"\e436";font-size:16px;color:var(--ac)}
+body.chatbox #help-button{width:30px;padding:0!important;border-radius:50%!important}
+/* Le champ : une grande barre, avec « Message » à gauche et « Envoyer » dedans */
+body.chatbox #chatbox_footer .text-field{display:flex!important;align-items:center;gap:12px;width:100%;padding:6px 6px 6px 16px;background:var(--b1);border:1px solid var(--bd);border-radius:14px;cursor:text;transition:.2s}
+body.chatbox #chatbox_footer .text-field:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
+body.chatbox #chatbox_footer .text-field label{display:inline-flex!important;flex:none;align-items:center;gap:6px;margin:0!important;font-size:0!important;color:var(--ac)!important}
+body.chatbox #chatbox_footer .text-field label:before{content:"\e3b4";font-size:14px}
+body.chatbox #chatbox_footer .text-field label:after{content:"Message";padding-right:12px;border-right:1px solid var(--bd);font:700 11px/18px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+body.chatbox #message{flex:1;min-width:0;width:auto!important;height:42px!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;color:var(--tx)!important;font:400 15px Roboto,sans-serif!important}
+body.chatbox #message::placeholder{color:var(--tx);opacity:.4}
+body.chatbox #submit_button{flex:none;height:40px!important;margin:0!important;padding:0 22px!important;background:var(--ac)!important;color:var(--act)!important;border:1px solid var(--bd)!important;border-radius:10px!important;font:700 12px Poppins,sans-serif!important;text-transform:uppercase;letter-spacing:.8px;box-shadow:4px 4px var(--om)!important;cursor:pointer;transition:.2s}
+body.chatbox #submit_button:hover{transform:translate(2px,2px);box-shadow:2px 2px var(--om)!important}
+
+/* ---------- Menu du clic sur un pseudo ---------- */
+body.chatbox #chatbox_contextmenu{background:var(--b1)!important;color:var(--tx)!important;border:1px solid var(--bd)!important;border-radius:10px!important;padding:5px!important;box-shadow:4px 4px var(--ac)!important;font:600 12.5px Quicksand,sans-serif!important}
+body.chatbox #chatbox_contextmenu p.cb-menu-item{padding:6px 10px!important;border-radius:6px;cursor:pointer}
+body.chatbox #chatbox_contextmenu p.cb-menu-item:hover{background:var(--b2)!important}
+
+/* =====================================================================
+   PETITE VERSION (la chatbox ouverte par le bouton du haut du forum)
+   ===================================================================== */
+@media (max-width:900px),(max-height:520px){
+  body.chatbox{grid-template-columns:160px minmax(0,1fr)}
+  body.chatbox #chatbox_header{padding:9px 14px!important}
+  body.chatbox .chat-title{font-size:14px!important}
+  body.chatbox .chat-title:before{width:26px;height:26px;font-size:14px}
+  body.chatbox #chatbox_main_options a,body.chatbox .al-cb-theme{height:28px}
+  body.chatbox .al-cb-theme{width:28px}
+  body.chatbox #chatbox_members{padding:14px 10px!important}
+  body.chatbox #chatbox{padding:8px 12px!important}
+  body.chatbox #chatbox>p{padding:7px 10px!important}
+  body.chatbox #chatbox_footer{padding:10px 14px!important}
+  body.chatbox #chatbox_messenger_form{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"outils champ"}
+  body.chatbox #help-button,body.chatbox label[for=format-underline],body.chatbox label[for=format-strike]{display:none!important}
+  body.chatbox #chatbox_messenger_form .right-box:not(.style-buttons):after{display:none}
+  body.chatbox #chatbox_footer .text-field label{display:none!important}
+  body.chatbox #message{height:34px!important}
+  body.chatbox #submit_button{height:34px!important;padding:0 16px!important}
+  body.chatbox #cb_connect_option{margin-top:24px!important}
+  body.chatbox .cb_connect_avatar{width:90px!important;height:90px!important}
+}
+@media (max-width:560px){
+  body.chatbox{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "c" "f"}
+  body.chatbox #chatbox_members{display:none!important}
+}
