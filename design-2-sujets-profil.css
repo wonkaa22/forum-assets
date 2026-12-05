@@ -1,0 +1,160 @@
+/* ===== DESIGN PARADISE ISLAND · 2/3 : SUJETS, MESSAGES ET PROFIL =====
+   Liste des sujets, messages, profil à côté des messages.
+   Hébergé sur GitHub Pages, importé en tête du CSS du forum. ===== */
+
+/* Boutons et navigation de la liste des sujets */
+.prisld-nvbt{background:var(--prisld-0);gap:var(--gap-size-1);padding:0 var(--gap-size-1);height:51px;width:100%}
+.prisld-nvbt.top{border-bottom:var(--prisld-border-1)}
+.prisld-nvbt.bottom{border-top:var(--prisld-border-1);border-radius:0 0 18px 18px}
+
+/* Recherche */
+.search-box input[type=text]{background-color:var(--prisld-1);border-radius:5px;padding:5px!important;margin:0!important;height:30px!important;width:160px!important}
+.search-box button{background:var(--prisld-color-3);border:0!important;border-radius:5px;color:var(--prisld-txt-3);cursor:pointer;font-size:14px;text-shadow:var(--prisld-shadow-2);margin:0 0 0 6px!important;height:30px;width:30px}
+.search-box{margin:0!important}
+input.search{background-image:none}
+
+/* Fil d'Ariane des sous-forums */
+.prisld-nave{background:var(--prisld-2);border:var(--prisld-border-1);border-radius:10px;gap:var(--gap-size-1);padding:var(--gap-size-1);margin:var(--gap-size-2)}
+.prisld-nave i{background:var(--prisld-1);border:var(--prisld-border-1);border-radius:5px;color:var(--prisld-color-1);display:flex;align-items:center;justify-content:center;font-size:15px;height:30px;width:30px}
+.prisld-nav{flex-grow:1;font-size:0;text-transform:uppercase;width:50%}
+.prisld-nav a,.prisld-nav:before{color:var(--prisld-txt-1);font:700 14px var(--prisld-font-2);margin-left:3px}
+.prisld-nav a:before{color:var(--prisld-color-3);content:"";font:12px bootstrap-icons;margin-right:3px}
+.prisld-nav a:first-of-type{margin:0}
+
+/* Conteneur des sujets */
+.forumbg{background:var(--prisld-0);align-content:baseline;display:grid;gap:var(--gap-size-2);padding:var(--gap-size-2)}
+
+/* Ligne d'un sujet et icônes (nouveaux messages, verrouillé, annonce…) */
+.prisldout-temas{background:var(--prisld-1);border:var(--prisld-border-1);border-radius:10px;gap:var(--gap-size-1);padding:var(--gap-size-1);overflow:hidden;height:80px}
+.prisldout-temas.none{font-size:15px}
+.prisld-tema-icon{background:var(--prisld-1);border:var(--prisld-border-1);border-radius:5px;height:100%;width:58px}
+.prisld-tema-icon:before{display:block;color:var(--prisld-txt-1);font:500 25px Phosphor}
+div.prisld-tema-icon[style*=nuevo]:before,div.prisld-tema-icon[style*=notanew]:before,div.prisld-tema-icon[style*=globalnew]:before,div.prisld-tema-icon[style*=anuncionew]:before,div.prisld-tema-icon[style*=cerradonew]:before{color:var(--prisld-color-3);opacity:100%}
+div.prisld-tema-icon[style*=viejo]:before{content:""}
+div.prisld-tema-icon[style*=nuevo]:before{content:""}
+div.prisld-tema-icon[style*=cerrado]:before,div.prisld-tema-icon[style*=cerradonew]:before{content:"";font-family:"cappuccicons"}
+div.prisld-tema-icon[style*=global]:before,div.prisld-tema-icon[style*=globalnew]:before{content:""}
+div.prisld-tema-icon[style*=anuncio]:before,div.prisld-tema-icon[style*=anuncionew]:before{content:""}
+div.prisld-tema-icon[style*=nota]:before,div.prisld-tema-icon[style*=notanew]:before{content:""}
+
+/* Titre, auteur, compteurs, avatar et dernier message */
+.prisld-temas-a{flex-grow:1;width:300px}
+.prisld-temas-a>div{width:100%}
+.prisld-temas-a-2{height:25px}
+.prisld-temas-a-1{display:flex;align-items:center;gap:5px;font-family:var(--prisld-font-2)}
+.prisld-temas-a-1 strong{background:var(--prisld-color-3);border:var(--prisld-border-1);border-radius:5px;color:var(--prisld-txt-3);text-transform:uppercase;letter-spacing:.5px;padding:8px 10px;height:100%;white-space:nowrap}
+.prisld-temas-a-1 div{background:var(--prisld-1);border:var(--prisld-border-1);border-radius:5px;font-size:15px;font-weight:600;text-shadow:var(--prisld-shadow-3);display:flex;align-items:center;padding:0 8px 2px!important;height:32px;min-width:0}
+.prisld-temas-a-1 a{display:block;color:var(--prisld-txt-1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%}
+.prisld-autor{gap:var(--gap-size-1);font:500 11px/1.4em var(--prisld-font-3);text-transform:uppercase;text-shadow:var(--prisld-shadow-3);letter-spacing:1px;flex-grow:1;width:5%}
+.prisld-autor:after{background:var(--prisld-c-border-1);content:" ";flex-grow:1;display:block;height:1px;width:1%}
+.prisld-temas-b{gap:var(--gap-size-1);width:155px}
+.prisld-temas-b>div{background:var(--prisld-2);border:var(--prisld-border-1);border-radius:5px;color:var(--prisld-txt-1);font:700 10px/1 var(--prisld-font-2);text-transform:uppercase;text-shadow:var(--prisld-shadow-3);letter-spacing:1px;padding:5px 10px;width:100%}
+.prisld-temas-c{height:100%;width:280px}
+.prisld-temas-avatar{position:absolute;height:100px;width:100px}
+.prisld-temas-avatar-a{background:var(--groups);border:var(--prisld-border-1);border-radius:50%;outline:var(--prisld-border-1);outline-color:var(--prisld-1);outline-offset:3px;padding:12px;height:100%;width:100%}
+.prisld-temas-avatar-b{background:var(--prisld-1);border-radius:100%;padding:5px;height:100%;width:100%}
+.prisld-temas-avatar-b img{background:var(--groups);border-radius:100%;border:var(--prisld-border-1);padding:3px}
+.prisld-temas-ultimo{flex-grow:1;font:600 13px/1.4em var(--prisld-font-2);width:100px}
+
+/* Membres connectés en bas des forums */
+.body-inside.prisld-uslog{background:var(--prisld-2);border-radius:10px!important;font:600 13px/1.35em var(--prisld-font-2);padding:var(--gap-size-2)}
+
+/* Outils de modération */
+.action-box{padding:0;text-align:left}
+.action-box>*{flex-grow:1;width:calc(100%/2)}
+.body-inside .action-box>*,.body-inside fieldset.vf_jumpbox{text-align:center}
+div#sort-box{margin:0;height:100%}
+.body-inside .action-box select{flex-grow:1;width:50%}
+.action-box fieldset label{font-weight:700;text-transform:uppercase;text-align:center;padding:0;width:25%}
+.prisld-tools-forum{margin:var(--gap-size-2)0;gap:var(--gap-size-2)}
+.prisld-tools-forum a{background:var(--prisld-3);border:var(--prisld-border-1)!important;border-radius:6px;color:var(--prisld-txt-1)!important;flex-grow:1;font:600 13px/1 var(--prisld-font-1)!important;letter-spacing:.5px;overflow:visible;padding:12px 10px!important;text-align:center;text-transform:uppercase;text-shadow:var(--prisld-shadow-3);width:calc(100%/2 - var(--gap-size-2))}
+
+/* Légende des icônes de sujets */
+.prisld-viewforum{background:var(--prisld-2);border-top:var(--prisld-border-1)}
+.prisld-switch_legend>div{border-right:var(--prisld-border-1);flex-grow:1;padding:var(--gap-size-2);text-align:center;width:calc(100%/7 - var(--gap-size-2))}
+.prisld-switch_legend>div:last-of-type{border:0}
+.prisld-switch_legend .prisld-tema-icon{box-shadow:2px 2px var(--prisld-color-1);height:40px;width:40px}
+.prisld-switch_legend .prisld-tema-icon:before{font-size:22px}
+.prisld-viewforum.wave-set-bg:after{background:var(--prisld-color-1);bottom:-50%;height:120%;opacity:5%;width:100%}
+.prisld-viewforum.wave-set-bg:before{background:var(--prisld-color-3);bottom:-18%;opacity:15%;height:100%;width:150%}
+
+/* MESSAGES · Cadre et contenu */
+.body-inside.prisld-wrap-viewforum.posting{overflow:visible!important}
+.belly .post .inner.wave-set-bg:before{border-radius:0!important}
+.post{background:linear-gradient(45deg,var(--groups) -340%,transparent);border:var(--prisld-border-1);border-radius:10px;padding:0!important;margin:var(--gap-size-2)}
+.postbody{background:var(--prisld-1);border:var(--prisld-border-1);border-radius:10px;overflow:hidden}
+.postbody .content{font:14px/1.5em var(--prisld-font-3);padding:var(--gap-size-2)!important}
+.postbody,.search .postbody{flex-grow:1;width:400px}
+.post .inner{gap:var(--gap-size-2);padding:var(--gap-size-2);width:100%}
+.post .inner.wave-set-bg:before{border-radius:0 0 8px 8px;top:0;transform:rotate(180deg);opacity:30%;height:60%}
+.post .inner.wave-set-bg:after{border-radius:0 0 8px 8px;opacity:.6;bottom:0;height:40%;width:100%}
+.post .inner.wave-set-bg>div{z-index:5}
+
+/* MESSAGES · Titre, date et boutons de modification */
+.prisld-posting-top{background:var(--prisld-0)!important;border-radius:8px 8px 0 0;gap:var(--gap-size-1)}
+.prisld-posting-top>*{background:var(--prisld-1);border:var(--prisld-border-1);border-radius:8px;text-shadow:var(--prisld-shadow-3);height:55px}
+.prisld-posting-top>a{font-size:24px;display:flex;align-items:center;justify-content:center;width:55px}
+.prisld-posting-top>h1{flex-grow:1;font-size:15px;text-transform:none;padding:0 var(--gap-size-2)!important;width:100px}
+.prisld-posting-b{font:600 14px var(--prisld-font-2);height:50px}
+.prisld-fecha{background:var(--prisld-2);border:var(--prisld-border-1);border-radius:10px;flex-grow:1;gap:var(--gap-size-1);padding:var(--gap-size-1);height:100%;width:300px}
+.prisld-fecha:before{background:var(--prisld-1);border:var(--prisld-border-1);border-radius:5px;color:var(--groups);content:"";font:100 16px"Phosphor-Fill";display:flex;align-items:center;justify-content:center;height:100%;width:28px}
+.prisld-ediciones a,.rep-button,.rep-button:focus,.rep-button:active{background:var(--prisld-3);border:var(--prisld-border-1);border-radius:10px;color:var(--groups)!important;text-shadow:var(--prisld-shadow-3)!important}
+.prisld-ediciones>ul>li>a,.rep-button,.rep-button:focus,.rep-button:active{margin-left:var(--gap-size-2);height:50px;width:50px}
+.prisld-ediciones a:hover,.prisld-ediciones button:hover,button.rep-button.fa_liked,button.rep-button.fa_disliked{background:var(--prisld-1)!important}
+.prisld-ediciones a,.rep-button i,.rep-button svg{font-size:25px!important}
+
+/* MESSAGES · Bannière du haut (icône et 4 cases de champs) */
+.prisld-top-cover{background:var(--prisld-0);border-bottom:var(--prisld-border-1);gap:calc(43px + var(--gap-size-2));padding-right:var(--gap-size-2);overflow:hidden;height:135px;width:100%}
+.prisld-top-cover-a{left:var(--gap-size-1);height:184px;width:184px}
+.prisld-top-cover-a>div{background:var(--prisld-3);border:var(--prisld-border-1);border-radius:50%;outline:var(--prisld-border-2);outline-color:var(--groups);outline-offset:1px;padding:10px;height:100%;width:100%}
+.prisld-top-cover-a>div:after{content:" ";background:var(--groups);border-radius:100%;padding:10px;display:block;height:250px;width:250px;position:absolute;opacity:60%;z-index:1}
+.prisld-top-cover-a>div>div{background:var(--prisld-1);border-radius:100%;padding:5px;height:100%;width:100%;z-index:5}
+.prisld-top-cover-a>div>div img{background:var(--groups);border-radius:100%;border:var(--prisld-border-1);padding:5px;height:100%;width:100%}
+.prisld-top-cover-b{flex-grow:1;gap:var(--gap-size-2);width:100px}
+.prisld-top-cover-b>div{flex-grow:1;padding:5px;height:45px;width:calc(100%/2 - var(--gap-size-2))}
+.prisld-top-cover-b>div .postprofile-field-label{background:var(--prisld-0);border:var(--prisld-border-1);border-radius:4px;color:var(--groups);font-size:0;font-weight:100;display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;text-align:center;height:100%;width:33px}
+.prisld-top-cover-b>div .postprofile-field-label:before{font-size:18px}
+.prisld-top-cover-b .postprofile-field-label span>span,.prisld-pp .prisld-top-cover-b .postprofile-field-label span{display:block;background:var(--groups);border:var(--prisld-border-1);border-radius:5px;font:600 12px var(--prisld-font-3);color:var(--prisld-txt-3)!important;padding:3px 7px;text-transform:uppercase;text-shadow:var(--prisld-shadow-2);width:max-content}
+.prisld-top-cover-b .postprofile-field-label>span{position:absolute!important;top:-50%;left:0;opacity:0;transition:400ms}
+.prisld-top-cover-b .profile_field:hover .postprofile-field-label *{opacity:1;transition:400ms}
+.prisld-top-cover-b>div .postprofile-field-content{flex-grow:1;width:50px}
+
+/* MESSAGES · Icônes des 4 cases (liées à leur position, pas au champ) */
+.nina .prisld-top-cover-b>div:nth-of-type(1) .postprofile-field-label:before{content:"";font-family:"Phosphor-Fill"}
+.nina .prisld-top-cover-b>div:nth-of-type(2) .postprofile-field-label:before{content:"";font-family:"Phosphor-Fill"}
+.nina .prisld-top-cover-b>div:nth-of-type(3) .postprofile-field-label:before{content:"";font-family:"Phosphor-Fill"}
+.nina .prisld-top-cover-b>div:nth-of-type(4) .postprofile-field-label:before{content:"";font-family:"Phosphor-Fill"}
+
+/* MESSAGES · Profil à côté du message */
+.prisld-postprofile{width:calc(var(--weight-profile) + var(--gap-size-2)*2 + 2px)}
+.postprofile{border:0!important;width:100%}
+.prisld-postprofile-whover{background:var(--prisld-1);border:var(--prisld-border-1);border-radius:10px;padding:var(--gap-size-2);overflow:hidden;height:calc(var(--height-profile) + var(--gap-size-2)*2 + 2px);width:calc(var(--weight-profile) + var(--gap-size-2)*2 + 2px)}
+.postprofile .wave-set-bg{border-bottom:35px solid var(--groups);border-radius:0 0 8px 8px;position:absolute!important;bottom:0;pointer-events:none;overflow:hidden;height:200px;z-index:1}
+.postprofile .wave-set-bg:before{bottom:-10%;height:100%;width:200%;z-index:5}
+.postprofile .wave-set-bg:after{opacity:.6;bottom:0;height:100%;width:150%}
+.profile_field:not(.prisld-top-cover-a .profile_field){background:var(--prisld-1);border:var(--prisld-border-1);border-radius:8px;font:600 13px/1.4em var(--prisld-font-2);text-shadow:var(--prisld-shadow-3);gap:5px;display:flex;align-items:center}
+.post ::-webkit-scrollbar,.post ::-webkit-scrollbar-track,.post ::-webkit-scrollbar-thumb{background-color:var(--groups)}
+.postprofile-field-content{text-align:left}
+
+/* MESSAGES · Avatar, infos au survol */
+.prisld-postprofile-avatar{background:var(--prisld-1);border:var(--prisld-border-1);border-radius:8px;overflow:hidden}
+.postprofile-avatar img{transition:400ms;height:var(--height-profile);width:var(--weight-profile);z-index:1}
+.prisld-postprofile-data{background:var(--prisld-transparent-1);border:var(--prisld-border-1);border-radius:8px;padding:var(--gap-size-2);position:absolute!important;opacity:0;transition:450ms ease all;left:0;top:0;margin:var(--gap-size-2);overflow:hidden;height:var(--height-profile);width:var(--weight-profile);z-index:2}
+.prisld-postprofile-data:before{background:linear-gradient(180deg,var(--groups) 52%,transparent);content:" ";display:block;position:absolute;opacity:12%;left:0;top:0;height:100%;width:100%}
+.prisld-postprofile-data>div{display:grid;align-content:baseline;gap:var(--gap-size-2);overflow:auto;height:100%}
+.prisld-postprofile-data .profile_field{flex-wrap:wrap;padding:var(--gap-size-1)!important;height:max-content}
+.prisld-postprofile-data .postprofile-field-label{width:100%}
+.prisld-postprofile-data .postprofile-field-label span{font-size:0}
+.prisld-postprofile-data .postprofile-field-label span span{background:var(--groups)!important;color:var(--prisld-txt-3)!important;font-size:13px;font-weight:700;text-shadow:none;padding:3px 8px 4px;border-radius:5px}
+
+/* MESSAGES · Pseudo, rang, connexion, contacts, mentions */
+.prisld-tema-1{text-align:center;padding-bottom:var(--gap-size-2);width:100%}
+.prisld-tema-1>div{padding:0 var(--gap-size-2);width:100%;z-index:5}
+.prisld-username{font:600 17px/1.1em var(--prisld-font-1);text-transform:uppercase;letter-spacing:.5px;padding-top:var(--gap-size-2)!important}
+.prisld-username,.prisld-username strong,.prisld-username a{color:var(--prisld-txt-3)!important;font-weight:600}
+.prisld-rank{color:var(--prisld-txt-3);font:700 12px/1.4em var(--prisld-font-2);text-align:center;text-transform:uppercase;letter-spacing:1px}
+.prisld-conexion-1{background:var(--prisld-2);border:var(--prisld-border-1);border-radius:10px;font:700 14px var(--prisld-font-2);text-transform:uppercase;letter-spacing:1px;padding:var(--gap-size-1);margin-top:var(--gap-size-2);text-align:center}
+.prisld-contacto{gap:var(--gap-size-2);margin-top:var(--gap-size-2)}
+.prisld-contacto a{background:var(--groups);border:var(--prisld-border-1);border-radius:10px;color:var(--prisld-txt-3)!important;font-size:20px;display:flex;align-items:center;justify-content:center;height:50px;width:50px}
+.prisld-contacto a:hover{background:var(--prisld-1);color:var(--groups)!important}
+a.mentiontag.tooltipstered{background:var(--groups);border-radius:5px;color:var(--prisld-txt-3)!important;font-weight:700;padding:5px 8px}
