@@ -7,11 +7,11 @@
    - lui donne le thème du forum (clair / sombre), et la suit quand il change ;
    - ajoute le bouton lune / soleil dans son en-tête ;
    - ajoute un texte d'aide dans la zone d'écriture et retire les crochets autour de l'heure ;
-   - fait ouvrir le titre « Chatbox » dans la page plein écran.
+   - fait ouvrir la page plein écran par le titre « Chatbox » et par les liens du forum vers /chatbox.
 
    RÉGLAGE : l'adresse de la page plein écran (à remplir une fois la page créée). */
 (function(){
-  var PAGE_GRANDE = '/h8-chatbox';
+  var PAGE_GRANDE = '';           /* exemple : '/h12-chatbox' */
   var CLE = 'theme';              /* nom sous lequel le design range le thème */
   var AIDE = 'Écrire un message…';
 
@@ -74,6 +74,14 @@
     }
   }
 
+  /* Les liens du forum vers l'ancienne page « /chatbox » ouvrent la page plein écran */
+  function liens(){
+    if (!PAGE_GRANDE) { return; }
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function(a){
+      if (/^(https?:\/\/[^\/]+)?\/chatbox\/?(index\.forum)?$/.test(a.getAttribute('href'))) { a.setAttribute('href', PAGE_GRANDE); }
+    });
+  }
+
   var cadres = [];
   function appliquerPartout(){ cadres.forEach(preparer); }
   function chercherCadres(){
@@ -89,8 +97,9 @@
   function demarrer(){
     /* Page plein écran : elle n'a pas le design, on lui donne le thème nous-mêmes */
     if (grande()) { document.documentElement.setAttribute('data-theme', lireTheme()); }
+    liens();
     chercherCadres();
-    setInterval(chercherCadres, 1000);
+    setInterval(function(){ chercherCadres(); liens(); }, 1000);
     /* Le thème change sur le forum (bouton soleil / lune du design) */
     new MutationObserver(appliquerPartout).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     /* Le thème change dans un autre onglet */
