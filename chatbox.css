@@ -128,6 +128,8 @@ body.chatbox label[for=format-underline]{text-decoration:underline}
 body.chatbox label[for=format-strike]{text-decoration:line-through}
 body.chatbox .format-message:checked+label{background:var(--ac)!important;color:var(--act)!important;border-color:transparent!important;box-shadow:2px 2px var(--om)}
 body.chatbox #divcolor-preview{width:10px;height:10px;margin:0!important;border-radius:50%;border:1px solid var(--bd)}
+html[data-theme="dark"] body.chatbox #divcolor-preview[style*="58, 58, 58"]{background:var(--tx)!important}
+body.chatbox #chatbox_footer #message[style*="58, 58, 58"],body.chatbox #chatbox_footer #message[style*="3a3a3a" i],body.chatbox #chatbox_footer #message[style*="0, 0, 0"]{color:var(--tx)!important}
 body.chatbox #divsmilies img{display:none!important}
 body.chatbox #divsmilies:before{content:"\e436";font-size:16px;color:var(--ac)}
 body.chatbox #help-button{width:30px;padding:0!important;border-radius:50%!important}
@@ -141,6 +143,19 @@ body.chatbox #chatbox_footer #message{flex:1 1 auto!important;min-width:0;width:
 body.chatbox #chatbox_footer #message::placeholder{color:var(--tx);opacity:.4}
 html body.chatbox #chatbox_footer #submit_button{flex:none;height:40px!important;margin:0!important;padding:0 22px!important;background:var(--ac)!important;color:var(--act)!important;border:1px solid var(--bd)!important;border-radius:10px!important;font:700 12px Poppins,sans-serif!important;text-transform:uppercase;letter-spacing:.8px;box-shadow:4px 4px var(--om)!important;cursor:pointer;transition:.2s}
 html body.chatbox #chatbox_footer #submit_button:hover{transform:translate(2px,2px);box-shadow:2px 2px var(--om)!important}
+
+/* ---------- Palette de couleur du texte (ajoutée par chatbox.js) ---------- */
+body.chatbox #chatbox_footer{position:relative!important}
+body.chatbox .al-cb-palette{position:absolute;left:18px;bottom:calc(100% + 8px);z-index:20;display:none;width:248px;padding:12px;background:var(--b1);color:var(--tx);border:1px solid var(--bd);border-radius:12px;box-shadow:4px 4px var(--ac),0 8px 24px #0000001f}
+body.chatbox .al-cb-palette.ouverte{display:block}
+body.chatbox .al-cb-palette>b{display:block;margin-bottom:10px;color:var(--ac);font:700 11px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.6px}
+body.chatbox .al-cb-palette>div{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+body.chatbox .al-cb-palette button{height:30px;padding:0;background:var(--c);border:2px solid var(--b1);border-radius:8px;outline:1px solid var(--bd);cursor:pointer;transition:.15s}
+body.chatbox .al-cb-palette button:hover{transform:translateY(-2px)}
+body.chatbox .al-cb-palette button.on{outline:2px solid var(--ac);outline-offset:1px}
+body.chatbox .al-cb-palette button.al-defaut{background:var(--tx)}
+body.chatbox .al-autre{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--bd);font:700 11px Quicksand,sans-serif;text-transform:uppercase;letter-spacing:.4px;cursor:pointer}
+body.chatbox .al-autre input{width:30px!important;height:24px!important;padding:0!important;margin:0!important;border:1px solid var(--bd)!important;border-radius:6px;background:none!important;cursor:pointer}
 
 /* ---------- Menu du clic sur un pseudo ---------- */
 body.chatbox #chatbox_contextmenu{background:var(--b1)!important;color:var(--tx)!important;border:1px solid var(--bd)!important;border-radius:10px!important;padding:5px!important;box-shadow:4px 4px var(--ac)!important;font:600 12.5px Quicksand,sans-serif!important}
