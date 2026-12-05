@@ -1,0 +1,126 @@
+/* ===== DESIGN PARADISE ISLAND · 3/3 : ÉLÉMENTS COMMUNS ET RETOUCHES =====
+   Liens, formulaires, catégories, utilitaires du design, puis nos retouches. Le bloc téléphone doit rester en dernier.
+   Hébergé sur GitHub Pages, importé en tête du CSS du forum. ===== */
+
+/* Liens, défilement, sélection, bulles d'aide */
+a{color:var(--prisld-color-1);text-decoration:none!important;transition:all .5s ease-out}
+a:hover{color:var(--prisld-color-2)}
+::-webkit-scrollbar-track{background:var(--prisld-color-4);border:6px solid var(--prisld-0)}
+::-webkit-scrollbar-thumb{background:var(--prisld-color-1);border:4px solid var(--prisld-0);border-radius:10px}
+::-webkit-scrollbar{width:14px;background:var(--prisld-0)}
+::selection{background:var(--prisld-color-1);color:var(--prisld-txt-3)}
+#s-m-t-tooltip{background:var(--prisld-color-3);border:var(--prisld-border-1);border-radius:5px;color:var(--prisld-txt-3);font:700 13px/1 var(--prisld-font-2);letter-spacing:.2px;text-transform:uppercase;text-shadow:var(--prisld-shadow-2);display:block;position:absolute;max-width:300px;margin:14px 14px 7px 12px;padding:6px 12px;z-index:999999!important}
+
+/* Couleur des membres sans groupe */
+span.prisld-mb-default span{color:var(--prisld-color-1)}
+
+/* Vagues */
+.wave-set-bg:before,.wave-set-bg:after{content:" ";position:absolute;left:0;mask-repeat:no-repeat;mask-size:cover;mask-position:bottom;-webkit-mask-repeat:no-repeat;-webkit-mask-size:cover;-webkit-mask-position:bottom;width:100%;z-index:1}
+.wave-set-bg:before{-webkit-mask-image:var(--img-prisld-waves-1);mask-image:var(--img-prisld-waves-1)}
+.wave-set-bg:after{-webkit-mask-image:var(--img-prisld-waves-2);mask-image:var(--img-prisld-waves-2)}
+
+/* Catégories : cadre, titre, icônes */
+.prisld-wrap-cat>.forabg{background:var(--prisld-1);border:var(--prisld-border-1);border-radius:20px;margin-bottom:var(--gap-size-2)!important}
+.prisld-category{background:var(--prisld-deg-2);border-radius:18px 18px 0 0;border-bottom:var(--prisld-border-1);flex-wrap:nowrap!important;gap:var(--gap-size-2);padding:0 var(--gap-size-2);overflow:hidden;height:var(--nav-size);width:100%}
+.prisld-category-icon-1{background:var(--prisld-1);border:var(--prisld-border-1);border-radius:5px;font-size:20px;height:50px;width:50px}
+.prisld-category h1{font:700 italic 100px/1 var(--prisld-font-1);text-align:left;text-transform:uppercase;left:0;position:absolute;mix-blend-mode:screen;-webkit-text-fill-color:transparent;-webkit-text-stroke-width:1px;-webkit-text-stroke-color:var(--prisld-transparent-1);opacity:30%;white-space:nowrap;z-index:1}
+.prisld-category h2{background:var(--prisld-transparent-1);border:var(--prisld-border-1);border-radius:5px;display:flex;align-items:center;font:600 18px/1 var(--prisld-font-1);text-transform:uppercase;text-shadow:var(--prisld-shadow-3);padding:0 var(--gap-size-2)!important;height:50px;width:fit-content}
+.prisld-category h2,.prisld-category h2 a{color:var(--prisld-txt-1)}
+.prisld-category *,.prisld-viewforum>div{z-index:2}
+.prisld-category-icon-2{color:var(--prisld-txt-3);font-size:200px;position:absolute;right:var(--gap-size-2);opacity:40%}
+.prisldeal-c1 .prisld-category-icon-1:before{content:"";font-family:"bootstrap-icons"}
+.prisldeal-c2 .prisld-category-icon-1:before{content:"";font-family:"bootstrap-icons"}
+.prisldeal-c3 .prisld-category-icon-1:before{content:"";font-family:"bootstrap-icons"}
+.prisld-category-icon-1:before{content:"";font-family:"bootstrap-icons"}
+.prisld-category-icon-2:before{content:"";font-family:"bootstrap-icons"}
+
+/* Cadres intérieurs */
+.body-inside,.forumbg{background:var(--prisld-1);border:var(--prisld-border-1);border-radius:20px;margin:var(--gap-size-2)0;overflow:hidden}
+.prisld-wrap-viewforum .forumbg{margin:var(--gap-size-2)}
+
+/* Boutons pour poster */
+.prisld-topic-actions a{background:var(--prisld-1);border:var(--prisld-border-1);border-radius:5px;color:var(--prisld-txt-1);font:500 12px/1 var(--prisld-font-1);text-shadow:var(--prisld-shadow-3);text-transform:uppercase;transition:500ms;padding:8px 10px}
+.prisld-topic-actions a:hover{background:var(--prisld-color-3);color:var(--prisld-txt-3);text-shadow:var(--prisld-shadow-2);transition:500ms}
+.prisld-topic-actions{gap:var(--gap-size-1)}
+
+/* Titres d'information */
+#cp-main h1,.h3,h1.page-title{background:var(--prisld-1);outline:var(--prisld-border-1);font:600 15px/1 var(--prisld-font-2);padding:var(--gap-size-2)!important;margin:0!important}
+#cp-main h1,.h3,.h3 a,h1.page-title,h1.page-title a,.prisld-buttpost a{color:var(--prisld-txt-1)!important}
+.panel h2.h3{padding:19px 25px 15px 15px!important;font-size:20px!important;margin-top:12px!important}
+
+/* Formulaires et boutons */
+a.button1,a.button2,button.button2,input.button,input.button1,input.button2{background:var(--prisld-color-3);border:var(--prisld-border-1)!important;border-radius:6px;color:var(--prisld-txt-3)!important;font:600 13px/1 var(--prisld-font-1)!important;letter-spacing:.5px;overflow:visible;padding:5px 10px!important;text-transform:uppercase;text-shadow:var(--prisld-shadow-2);width:auto!important;height:30px}
+.buttons{display:block;margin:0}
+fieldset.submit-buttons input{vertical-align:middle;margin-right:5px}
+.inputbox,input[type=text],select{background-color:var(--prisld-1)!important;border:var(--prisld-border-1)!important;border-radius:5px;color:var(--prisld-txt-1)!important;outline:0!important;cursor:text;font:500 13px var(--prisld-font-2)!important;padding:6px}
+input.inputbox,select.inputbox,textarea.inputbox{width:85%;outline:0}
+select{cursor:pointer!important}
+
+/* Pagination */
+.pagination{font:600 13px var(--prisld-font-2);flex-grow:1;text-transform:uppercase;margin:0;width:5%}
+.pagination span a.pag-img:hover{background-color:var(--prisld-0)}
+.pagination span a,.pagination span a:active,.pagination span a:link,.pagination span a:visited,.pagination span strong{background:var(--prisld-1);border:var(--prisld-border-1);border-radius:5px;color:var(--prisld-txt-1);display:inline-flex;font-size:12px;font-weight:900!important;text-shadow:var(--prisld-shadow-3);align-items:center;justify-content:center;padding:0;height:22px;width:22px}
+.pagination span strong{background:var(--prisld-color-3)!important;color:var(--prisld-txt-3)!important;text-shadow:var(--prisld-shadow-2)!important}
+.pagination a{color:var(--prisld-txt-1)}
+
+/* Messagerie privée */
+div#privmsgs-menu{background:var(--prisld-2);border-bottom:var(--prisld-border-1);gap:var(--gap-size-1);padding:var(--gap-size-1);width:100%}
+div#privmsgs-menu>div{background:var(--prisld-1);border:var(--prisld-border-1);border-radius:5px;color:var(--prisld-txt-1);flex-grow:1;font:700 12px/1 var(--prisld-font-2);text-align:center;text-transform:uppercase;text-shadow:var(--prisld-shadow-3);letter-spacing:.5px;padding:var(--gap-size-1);width:calc(100%/4 - var(--gap-size-1))}
+
+/* Chatbox : bouton et bloc de l'accueil (le reste est dans chatbox.css) */
+a#fa_chat_button{color:var(--prisld-txt-1);font-size:0;position:absolute;margin:0;padding:0;height:100%;width:100%}
+.panel.row3.mini-chatbox{width:100%}
+
+/* NE PAS SUPPRIMER : utilitaires du design (flex, tailles, éléments masqués) */
+.d-flex,.d-flex-baseline,.d-flex-center-n,.d-flex-center-c,.d-flex-right-1,.d-flex-right-2,fieldset.fields1.left.fld_connexion dl,.copyright strong,.post .inner,#tabs ul,#tabs li,#cp-main fieldset,div#postingbox fieldset dl *,div#postingbox fieldset dl,.prisld-ediciones>ul,.prisld-ediciones>ul>li>a,.rep-button,.rep-button:focus,.rep-button:active,.prisld-top-cover-a>div{display:flex;flex-wrap:wrap}
+.d-flex-center-n,.d-flex-center-c,.d-flex-right-2,#tabs li,#cp-main fieldset dt,#cp-main fieldset dl,div#postingbox fieldset dl>*,.prisld-ediciones>ul,.prisld-ediciones>ul>li>a,.rep-button,.rep-button:focus,.rep-button:active,.prisld-top-cover-a>div{align-items:center;align-content:center}
+.d-flex-center-c,#tabs li,#cp-main fieldset dt,#cp-main fieldset,.prisld-ediciones>ul,.prisld-ediciones>ul>li>a,.rep-button,.rep-button:focus,.rep-button:active,.prisld-top-cover-a>div{justify-content:center}
+.d-flex-right-1,.d-flex-right-2{justify-content:right}
+.d-flex-baseline{align-content:baseline}
+.d-img img,.d-full{height:100%;width:100%}
+.d-height,.prisld-ediciones,.prisld-ediciones>ul,.prisld-navegation>div{height:100%}
+.d-width,.prs-bckg,fieldset.fields1.left.fld_connexion dl>dd:last-of-type{width:100%}
+.prisld-sf-lastpost>div>a:empty,fieldset.fields1.left.fld_connexion dl:last-of-type dt,.overview p:nth-of-type(4) img,img.sprite-arrow_prosilver_up,.belly .prisld-category-icon-1:before,.prisld-rank br,.prisld-postprofile-data>div>div:nth-child(-n+5),.prisld-top-cover-b div:nth-of-type(n+5),.prisld-top-cover-a .postprofile-field-label,span.rep-nb,.navbar *,.navbar:after,.post:after,.prisld-uslog br,.prisld-board-d .anita-footer,.prisld-nav a:first-of-type:before,.prisld-sta2-conect br,.sta-style a:last-of-type:after,.prisld-ctrow>div:not(.prisld-sf-dsc):not(.prisld-sf-icon),.prisld-sf-dsc>br,.signature_div br:nth-of-type(1),.signature_div br:nth-of-type(2),fieldset dl:after,.prisld-navegation-b ul.linklist li:nth-of-type(2),.prisld-navegation-b ul.linklist li:nth-of-type(3),.prisld-navegation-b ul.linklist li:nth-of-type(4),li a.mainmenu[href^="/calendar"],li a.mainmenu[href^="/images"],li a.mainmenu[href^="/faq"],ul.linklist:after,div.navbar ul.linklist,.tooltipster-base,#fa_toolbar_hidden,.post span.corners-top,.post span.corners-bottom,.panel span.corners-top,.panel span.corners-bottom,.navbar span.corners-top,.navbar span.corners-bottom,.copyright br,.tooltipster-base.tooltipster-default.tooltipster-fade.tooltipster-fade-show,div[style="overflow:visible"],div[style="height:90px"]+div[style="height:3px"],div[style="overflow:visible"]+div[style="height: 3px"],div[style="overflow: visible;"],div[style="overflow: visible;"]+div[style="height: 3px;"],div[style="overflow: visible;"]+div[style="height:3px;"],body>iframe{display:none!important}
+* img{object-fit:cover}
+#wrap a{cursor:pointer}
+h1,h2,h3,h4,h5,p,ul.profile-icons,ul.profile-icons li,#page-body,.forabg,.postprofile,.fa_like_div,div#postingbox{margin:0!important;padding:0!important}
+.prisld-sticky{position:sticky!important;top:calc(var(--gap-size-1)*11 + 5px)}
+.body-inside.prisld-uslog p br{display:block!important}
+.post .inner.wave-set-bg:before,.inner.wave-set-bg:after,.postprofile .wave-set-bg:before,.postprofile .wave-set-bg:after,.prisld-miembro-1.wave-set-bg:before,.prisld-miembro-1.wave-set-bg:after,.prisld-signature.wave-set-bg:before,.prisld-signature.wave-set-bg:after{background:var(--groups)}
+.panel.row3{background:var(--prisld-1);border:var(--prisld-border-1);border-radius:10px;padding:var(--gap-size-2);margin-bottom:var(--gap-size-2)}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);justify-content:center;align-items:center;z-index:999}
+.notiffi_manage,#fa_toolbar,body .theme-switch-wrapper,.theme-switch input,.anita-footer{display:none}
+#notiffi_panel{position:fixed}
+
+/* Widget « Cycle jour/nuit » */
+.b1-icon{display:flex!important;align-items:center!important;justify-content:center!important;height:100%!important;width:68px!important;background:var(--prisld-1)!important;border:var(--prisld-border-1)!important;border-radius:10px!important;color:var(--prisld-color-1)!important}
+.b1-icon svg{width:34px;height:34px}
+.prisld-board-b1a{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:1px!important;flex-grow:1;text-align:left;width:100px}
+.prisld-board-b1a>h1{font:700 17px/1.05 var(--prisld-font-1)!important;background:var(--prisld-deg)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prisld-board-b1a>h2{font:700 11px/1.2 var(--prisld-font-2)!important;color:var(--prisld-txt-1);letter-spacing:.5px;width:100%;margin:1px 0 0!important;text-transform:none!important}
+.prisld-board-b1a>h3{font:600 9px/1.2 var(--prisld-font-3);color:var(--prisld-txt-1);opacity:.55;letter-spacing:.3px;width:100%;margin:2px 0 0}
+.prisld-board-b2{flex-wrap:nowrap!important;align-items:flex-start!important}
+.prisld-board-b2a{flex-shrink:0}
+.prisld-board-b2a img{width:100%;height:100%;object-fit:cover;display:block}
+.prisld-board-b2b{gap:2px!important}
+.prisld-board-b2b>h1{font:700 16px/1 var(--prisld-font-1)!important;margin:0 0 4px!important}
+.prisld-board-b2b>h2{display:none!important}
+.prisld-board-b2b>div{font:11px/1.45 var(--prisld-font-3)!important;overflow:hidden;height:58px!important;margin-bottom:4px!important}
+.prisld-board-b2b>a{font:700 11px/1 var(--prisld-font-1)!important;padding:4px 10px!important}
+
+/* Ligne de crédits Forumactif */
+.fa-credit-line{display:block!important;width:fit-content;max-width:100%;margin:12px auto 0!important;padding:8px 18px!important;background:var(--prisld-2);border:var(--prisld-border-1);border-radius:10px;font:700 11px/1.6 var(--prisld-font-2)!important;letter-spacing:1px;text-transform:uppercase;text-align:center;color:var(--prisld-txt-1);text-shadow:var(--prisld-shadow-3)}
+.fa-credit-line a{display:inline!important;margin:0!important;padding:0!important;width:auto!important;font:inherit!important;color:var(--prisld-color-1)}
+.fa-credit-line a:hover{color:var(--prisld-color-2)}
+.fa-credit-line .gensmall,.fa-credit-line strong{display:inline!important;font:inherit!important;color:inherit}
+
+/* Texte et images censurés (flou retiré au survol) */
+tw{filter:blur(3px);transition:filter .3s}
+img.tw{filter:blur(10px);clip-path:inset(0);transition:filter .3s}
+tw:hover,.tw:hover{filter:none}
+
+/* Badges de groupe Forumactif (Material Symbols) : le nom devient une icône */
+i.group-icon{display:inline-block;margin-left:3px;font-family:"Material Symbols Outlined"!important;font-size:1.15em;font-style:normal!important;font-weight:400;line-height:1;letter-spacing:normal!important;text-transform:none!important;vertical-align:-.15em;white-space:nowrap;font-feature-settings:"liga";font-variation-settings:"FILL"1;-webkit-font-smoothing:antialiased}
+
+/* TÉLÉPHONE : à garder tout en bas, ne rien ajouter après */
+@media only screen and (min-device-width:320px) and (max-device-width:1080px){body,html{min-width:var(--wrap-size);max-width:var(--wrap-size);width:var(--wrap-size)}.prisld-navegation{border-radius:0;top:0;left:0;right:0}.prisld-board-a{padding-left:calc(var(--gap-size-2)*2)}.topiclist.forums{overflow:hidden}.anita-codes{margin-bottom:0}.prisld-head-a,.prisld-frame{display:none}}
