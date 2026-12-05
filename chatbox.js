@@ -7,11 +7,12 @@
    - lui donne le thème du forum (clair / sombre), et la suit quand il change ;
    - ajoute le bouton lune / soleil dans son en-tête ;
    - ajoute un texte d'aide dans la zone d'écriture et retire les crochets autour de l'heure ;
+   - remplace la fenêtre de choix de couleur par une palette ;
    - fait ouvrir la page plein écran par le titre « Chatbox » et par les liens du forum vers /chatbox.
 
    RÉGLAGE : l'adresse de la page plein écran (à remplir une fois la page créée). */
 (function(){
-  var PAGE_GRANDE = '';           /* exemple : '/h12-chatbox' */
+  var PAGE_GRANDE = '/h8-chatbox'; /* adresse de la page plein écran */
   var CLE = 'theme';              /* nom sous lequel le design range le thème */
   var AIDE = 'Écrire un message…';
 
@@ -59,6 +60,8 @@
     var titre = d.querySelector('.chat-title');
     if (titre && PAGE_GRANDE) { titre.href = PAGE_GRANDE; titre.target = '_blank'; }
 
+    palette(d);
+
     /* L'heure : « [19:03:00] » devient « 19:03 » */
     var fil = d.getElementById('chatbox');
     function heures(){
@@ -74,11 +77,66 @@
     }
   }
 
+  /* ---------- Couleur du texte : notre palette remplace la fenêtre de Forumactif ---------- */
+  /* [couleur, nom affiché au survol]. La première est la couleur par défaut (elle suit le thème). */
+  var COULEURS = [
+    ['#3a3a3a', 'Par défaut'],
+    ['#E8836B', 'Venintoj'], ['#C8648F', 'Ankritoj'], ['#D99A2B', 'Naskitoj'], ['#3FA796', 'Viranoj'],
+    ['#D95C5C', 'Rouge'], ['#E8304A', 'Rouge vif'], ['#B5835A', 'Brun'], ['#96ad50', 'Vert mousse'],
+    ['#56B37F', 'Vert'], ['#4A9FD8', 'Bleu ciel'], ['#5C8FCB', 'Bleu'], ['#8C7BB5', 'Lavande'],
+    ['#7d30ad', 'Violet'], ['#8A8A8A', 'Gris']
+  ];
+  function palette(d){
+    var bouton = d.getElementById('divcolor'), champ = d.getElementById('scolor'), pied = d.getElementById('chatbox_footer');
+    if (!bouton || !champ || !pied || d.alPalette) { return; }
+    d.alPalette = true;
+    var boite = d.createElement('div'); boite.className = 'al-cb-palette';
+    var titre = d.createElement('b'); titre.textContent = 'Couleur du texte'; boite.appendChild(titre);
+    var grille = d.createElement('div'); boite.appendChild(grille);
+    function choisir(c){
+      champ.value = c;
+      var apercu = d.getElementById('divcolor-preview'); if (apercu) { apercu.style.backgroundColor = c; }
+      var m = d.getElementById('message'); if (m) { m.style.color = c; }
+      /* Forumactif relit ce cookie à chaque rafraîchissement */
+      d.cookie = 'CB_color=' + c + '; path=/; max-age=31536000';
+      Array.prototype.forEach.call(grille.children, function(x){ x.classList.toggle('on', x.dataset.c.toLowerCase() === c.toLowerCase()); });
+      boite.classList.remove('ouverte');
+      if (m) { m.focus(); }
+    }
+    COULEURS.forEach(function(c){
+      var p = d.createElement('button'); p.type = 'button'; p.title = c[1]; p.dataset.c = c[0];
+      p.style.setProperty('--c', c[0]);
+      if (c === COULEURS[0]) { p.className = 'al-defaut'; }
+      p.onclick = function(){ choisir(c[0]); };
+      grille.appendChild(p);
+    });
+    /* « Autre » : le sélecteur de couleur du navigateur */
+    var autre = d.createElement('label'); autre.className = 'al-autre'; autre.title = 'Autre couleur';
+    var libre = d.createElement('input'); libre.type = 'color'; libre.value = /^#[0-9a-f]{6}$/i.test(champ.value) ? champ.value : '#3a3a3a';
+    libre.onchange = function(){ choisir(libre.value); };
+    autre.appendChild(libre); autre.appendChild(d.createTextNode('Autre…'));
+    boite.appendChild(autre);
+    pied.appendChild(boite);
+    /* On passe avant Forumactif : son clic ouvrirait la fenêtre */
+    d.addEventListener('click', function(e){
+      var cible = e.target;
+      if (cible.closest && cible.closest('#divcolor')) {
+        e.stopPropagation(); e.preventDefault();
+        Array.prototype.forEach.call(grille.children, function(x){ x.classList.toggle('on', x.dataset.c.toLowerCase() === (champ.value || '').toLowerCase()); });
+        boite.classList.toggle('ouverte');
+      } else if (!(cible.closest && cible.closest('.al-cb-palette'))) {
+        boite.classList.remove('ouverte');
+      }
+    }, true);
+    d.addEventListener('keydown', function(e){ if (e.key === 'Escape') { boite.classList.remove('ouverte'); } });
+  }
+
   /* Les liens du forum vers l'ancienne page « /chatbox » ouvrent la page plein écran */
   function liens(){
     if (!PAGE_GRANDE) { return; }
     Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function(a){
-      if (/^(https?:\/\/[^\/]+)?\/chatbox\/?(index\.forum)?$/.test(a.getAttribute('href'))) { a.setAttribute('href', PAGE_GRANDE); }
+      var h = a.getAttribute('href');
+      if (/^(https?:\/\/[^\/]+)?\/chatbox\/?(index\.(forum|php))?(\?.*)?$/.test(h) && !/archives/.test(h)) { a.setAttribute('href', PAGE_GRANDE); }
     });
   }
 
